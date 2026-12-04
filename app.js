@@ -44,7 +44,7 @@ const EN = {
   "skip": "Skip to content",
   "bar.text": "Year-End Family Gathering · 20 December 2026, London & Zoom.",
   "bar.link": "RSVP now",
-  "nav.about": "About", "nav.programs": "Programmes", "nav.events": "Events", "nav.team": "Team", "nav.join": "Join", "nav.stories": "Stories", "nav.login": "Sign in",
+  "nav.about": "About", "nav.programs": "Programmes", "nav.events": "Events", "nav.team": "Team", "nav.join": "Join", "wm.s": "Stories", "nav.stories": "Stories", "nav.login": "Sign in",
   "hero.eyebrow": "Indonesian mothers' community in the UK",
   "hero.h1a": "Connect, learn,", "hero.h1b": "and", "hero.h1c": "grow together.",
   "hero.lead": "IBUK is a home for Indonesian mothers across the United Kingdom. A place to share stories, lift each other up and learn something new: far from home, but never alone.",
@@ -65,7 +65,7 @@ const EN = {
   "m1": "Support one another to grow together",
   "m2": "Share stories, make life easier and strengthen each other",
   "m3": "Build friendships, ease loneliness and create a community where mothers feel heard",
-  "lg.k": "What our logo means",
+  "lg.k": "What our logo means", "lg.more": "The story behind the logo",
   "lg1.t": "Mother and child silhouette", "lg1.d": "Warm affection that gives strength.",
   "lg2.t": "UK flag", "lg2.d": "A place to grow, be empowered and contribute.",
   "lg3.t": "Indonesian flag", "lg3.d": "Holding firmly to our Indonesian identity.",
@@ -91,7 +91,7 @@ const EN = {
   "ev.past": "Past event", "ev.r.k": "PKJS training",
   "ev.r.d": "Basic Mental Health Care training (PKJS) to strengthen the mental resilience of the Indonesian diaspora community in the United Kingdom.",
   "ev.photos": "See the photos",
-  "team.eyebrow": "Our team", "team.h": "Meet the", "team.h2": "volunteer mums.",
+  "team.eyebrow": "Our team", "team.h": "meet the", "team.h2": "team",
   "team.lead": "IBUK is run by mothers who make time between studying, working and looking after their families.",
   "join.eyebrow": "Join", "join.h": "There's a place for you here.",
   "j1.t": "Join the community", "j1.d": "Fill in the sign-up form on this site. Once you are verified, the IBUK WhatsApp group links appear on your member page.", "j1.b": "Sign up",
@@ -150,12 +150,14 @@ let activeTeam = "all";
 const initials = n => n.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+/* every volunteer's photo comes from IBUK's own team posts: assets/team/<first-two-names>.jpg */
+const photoOf = n => "assets/team/" + n.toLowerCase().replace(/[^a-z ]/g, "").trim().split(/\s+/).slice(0, 2).join("-") + ".jpg";
+const teamTitle = (t, tag) => `<${tag} class="tt"><span class="tt-n">${esc(t.name[0])}</span> <span class="tt-t">${t.name[1]}</span></${tag}>`;
 function polaroids(t) {
   return `<div class="polaroids">${t.people.map((p, i) => {
     const person = typeof p === "string" ? { n: p } : p;
     const [c1, c2] = SWATCH[(i + t.key.length) % SWATCH.length];
-    const ph = person.photo ? `<img src="${esc(person.photo)}" alt="" loading="lazy">` : initials(person.n);
-    return `<figure class="polaroid" style="margin:0"><div class="ph" style="--c1:${c1};--c2:${c2}">${ph}</div><b>${esc(person.n)}</b><small>${person.role ? esc(person.role[lang]) : ""}</small></figure>`;
+    return `<figure class="polaroid">${person.role ? `<figcaption class="role">${esc(person.role[lang])}</figcaption>` : ""}<div class="pf"><div class="ph" style="--c1:${c1};--c2:${c2}"><img src="${esc(person.photo || photoOf(person.n))}" alt="" loading="lazy" width="300" height="290" data-i="${esc(initials(person.n))}"></div><b>${esc(person.n)}</b></div></figure>`;
   }).join("")}</div>`;
 }
 const TAB_KEYS = ["all", ...TEAMS.map(t => t.key)];
@@ -168,14 +170,16 @@ function renderTeam() {
   tabs.innerHTML = TAB_KEYS.map(k => `<button type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${k === activeTeam}" data-k="${k}">${esc(tabLabel(k))}</button>`).join("");
   const total = new Set(TEAMS.flatMap(t => t.people.map(p => typeof p === "string" ? p : p.n))).size;
   const all = `<div class="team-panel${activeTeam === "all" ? " on" : ""} team-all" role="tabpanel" id="panel-all" aria-labelledby="tab-all">
+      <figure class="team-banner"><img src="assets/team/semua.jpg" width="788" height="738" loading="lazy" alt="${lang === "en" ? "The faces of IBUK's volunteer mums, side by side" : "Wajah para ibu relawan IBUK, berdampingan"}"></figure>
       <p class="team-count">${lang === "en" ? `${total} volunteer mums across ${TEAMS.length} teams` : `${total} ibu relawan di ${TEAMS.length} tim`}</p>
-      ${TEAMS.map(t => `<div class="team-group"><div class="team-title"><h3>${esc(t.name[0])} <span class="script">${t.name[1]}</span></h3></div>${polaroids(t)}</div>`).join("")}
+      ${TEAMS.map(t => `<div class="team-group"><div class="team-title">${teamTitle(t, "h3")}</div>${polaroids(t)}</div>`).join("")}
     </div>`;
   panels.innerHTML = all + TEAMS.map(t => `
     <div class="team-panel${t.key === activeTeam ? " on" : ""}" role="tabpanel" id="panel-${t.key}" aria-labelledby="tab-${t.key}">
-      <div class="team-title"><h3>${esc(t.name[0])} <span class="script">${t.name[1]}</span></h3><p>${esc(t[lang])}</p></div>
+      <div class="team-title">${teamTitle(t, "h3")}<p>${esc(t[lang])}</p></div>
       ${polaroids(t)}
     </div>`).join("");
+  panels.querySelectorAll(".ph img").forEach(im => im.addEventListener("error", () => im.replaceWith(im.dataset.i), { once: true }));
 }
 tabs.addEventListener("click", e => {
   const b = e.target.closest("button[data-k]");
@@ -210,6 +214,7 @@ menuBtn.addEventListener("click", () => {
   menuBtn.setAttribute("aria-expanded", String(open));
 });
 document.querySelectorAll(".nav-pill a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }));
+
 
 const sijTab = document.querySelector(".sij-tab");
 const sijSec = document.getElementById("stirring-in-joy");

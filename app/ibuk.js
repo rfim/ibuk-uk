@@ -121,7 +121,7 @@ const IBUK = (() => {
   }
   /* Same header as the home page (styles.css .nav): pill nav with the logo in the middle,
      Masuk + Gabung on the right while signed out, and the menu button on small screens. */
-  const NAV_L = [["cerita", "Cerita"], ["rsvp", "Acara"]], NAV_R = [["buku", "Buku"], ["relawan", "Relawan"]];
+  const NAV_L = [["rsvp", "Acara"]], NAV_R = [["buku", "Buku"], ["relawan", "Relawan"]];
   function shell(page) {
     const root = document.documentElement;
     document.body.classList.add("app");
@@ -135,7 +135,7 @@ const IBUK = (() => {
         <svg class="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
       </button></div>
       ${brand(" brand-m")}
-      <nav class="nav-pill" aria-label="Utama">${NAV_L.map(x => nl(x)).join("")}${brand("")}${NAV_R.map(x => nl(x)).join("")}${nl(["gabung", "Gabung"], " nl-m")}<a class="nl nl-m acct-link" href="${ROOT}masuk/"${page === "masuk" ? ' aria-current="page"' : ""}>Masuk</a></nav>
+      <nav class="nav-pill" aria-label="Utama"><span class="np-l"><a class="nl nl-wm" href="${ROOT}cerita/"${page === "cerita" ? ' aria-current="page"' : ""}><span class="wm-s">Cerita</span><span class="wm-w">IBUK</span></a>${NAV_L.map(x => nl(x)).join("")}</span>${brand("")}<span class="np-r">${NAV_R.map(x => nl(x)).join("")}</span>${nl(["gabung", "Gabung"], " nl-m")}<a class="nl nl-m acct-link" href="${ROOT}masuk/"${page === "masuk" ? ' aria-current="page"' : ""}>Masuk</a></nav>
       <div class="nav-r">
         <a href="${ROOT}masuk/" class="nav-login acct-link">Masuk</a>
         <a href="${ROOT}gabung/" class="pbtn pbtn-sm pbtn-gold join-btn"><span class="pbtn-t">Gabung</span><span class="pbtn-i"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
