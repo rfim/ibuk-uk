@@ -264,6 +264,14 @@ html[data-mode="dark"] .pillars .num { color: var(--gold); }
 .polaroid b { display: block; font: 700 1.3rem/1.1 var(--script); margin-top: 10px; }
 .polaroid small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-d); margin-top: 3px; min-height: 1em; }
 
+.team-count { text-align: center; font-family: var(--script); font-size: 1.6rem; color: var(--gold); margin: -10px 0 26px; }
+.team-group { margin-bottom: 46px; }
+.team-group .team-title { margin-bottom: 20px; }
+.team-group .team-title h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.team-all .polaroid { width: 140px; }
+.team-all .polaroid b { font-size: 1.15rem; }
+@media (max-width: 640px) { .team-all .polaroid { width: 128px; } }
+
 /* join */
 .join { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .jcard { padding: 30px 28px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; transition: background .3s; }

@@ -121,24 +121,35 @@ function setLang(l) {
 /* ---- team tabs + polaroids ---- */
 const tabs = document.querySelector("#team .tabs");
 const panels = document.getElementById("team-panels");
-let activeTeam = "core";
+let activeTeam = "all";
 const initials = n => n.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+function polaroids(t) {
+  return `<div class="polaroids">${t.people.map((p, i) => {
+    const person = typeof p === "string" ? { n: p } : p;
+    const [c1, c2] = SWATCH[(i + t.key.length) % SWATCH.length];
+    const ph = person.photo ? `<img src="${esc(person.photo)}" alt="" loading="lazy">` : initials(person.n);
+    return `<figure class="polaroid" style="margin:0"><div class="ph" style="--c1:${c1};--c2:${c2}">${ph}</div><b>${esc(person.n)}</b><small>${person.role ? esc(person.role[lang]) : ""}</small></figure>`;
+  }).join("")}</div>`;
+}
+const TAB_KEYS = ["all", ...TEAMS.map(t => t.key)];
+function tabLabel(k) {
+  if (k === "all") return lang === "en" ? "Everyone" : "Semua";
+  if (k === "core") return lang === "en" ? "Core" : "Inti";
+  return TEAMS.find(t => t.key === k).name[0].replace(/^Mom /, "").replace(" & Outreach", "");
+}
 function renderTeam() {
-  tabs.innerHTML = TEAMS.map(t => {
-    const label = t.key === "core" ? (lang === "en" ? "Core" : "Inti") : t.name[0].replace(/^Mom /, "").replace(" & Outreach", "");
-    return `<button type="button" role="tab" id="tab-${t.key}" aria-controls="panel-${t.key}" aria-selected="${t.key === activeTeam}" data-k="${t.key}">${esc(label)}</button>`;
-  }).join("");
-  panels.innerHTML = TEAMS.map(t => `
+  tabs.innerHTML = TAB_KEYS.map(k => `<button type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${k === activeTeam}" data-k="${k}">${esc(tabLabel(k))}</button>`).join("");
+  const total = new Set(TEAMS.flatMap(t => t.people.map(p => typeof p === "string" ? p : p.n))).size;
+  const all = `<div class="team-panel${activeTeam === "all" ? " on" : ""} team-all" role="tabpanel" id="panel-all" aria-labelledby="tab-all">
+      <p class="team-count">${lang === "en" ? `${total} volunteer mums across ${TEAMS.length} teams` : `${total} ibu relawan di ${TEAMS.length} tim`}</p>
+      ${TEAMS.map(t => `<div class="team-group"><div class="team-title"><h3>${esc(t.name[0])} <span class="script">${t.name[1]}</span></h3></div>${polaroids(t)}</div>`).join("")}
+    </div>`;
+  panels.innerHTML = all + TEAMS.map(t => `
     <div class="team-panel${t.key === activeTeam ? " on" : ""}" role="tabpanel" id="panel-${t.key}" aria-labelledby="tab-${t.key}">
       <div class="team-title"><h3>${esc(t.name[0])} <span class="script">${t.name[1]}</span></h3><p>${esc(t[lang])}</p></div>
-      <div class="polaroids">${t.people.map((p, i) => {
-        const person = typeof p === "string" ? { n: p } : p;
-        const [c1, c2] = SWATCH[(i + t.key.length) % SWATCH.length];
-        const ph = person.photo ? `<img src="${esc(person.photo)}" alt="" loading="lazy">` : initials(person.n);
-        return `<figure class="polaroid" style="margin:0"><div class="ph" style="--c1:${c1};--c2:${c2}">${ph}</div><b>${esc(person.n)}</b><small>${person.role ? esc(person.role[lang]) : ""}</small></figure>`;
-      }).join("")}</div>
+      ${polaroids(t)}
     </div>`).join("");
 }
 tabs.addEventListener("click", e => {
@@ -150,8 +161,8 @@ tabs.addEventListener("click", e => {
 });
 tabs.addEventListener("keydown", e => {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-  const i = TEAMS.findIndex(t => t.key === activeTeam);
-  activeTeam = TEAMS[(i + (e.key === "ArrowRight" ? 1 : TEAMS.length - 1)) % TEAMS.length].key;
+  const i = TAB_KEYS.indexOf(activeTeam);
+  activeTeam = TAB_KEYS[(i + (e.key === "ArrowRight" ? 1 : TAB_KEYS.length - 1)) % TAB_KEYS.length];
   renderTeam();
   document.getElementById("tab-" + activeTeam).focus();
 });
