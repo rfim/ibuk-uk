@@ -13,7 +13,7 @@ Bahasa Indonesia by default, English toggle, light and dark mode. No build step.
 
 - **Team photo**: put the file in `assets/team/` and in `app.js` change the name to an object, e.g. `{ n: "Weca Naziah", photo: "assets/team/weca.jpg" }`.
 - **Events**: edit the `#events` section in `index.html` (and the hero card and top bar), plus the matching `ev.*` / `bar.*` keys in `app.js`.
-- **Logo**: the mark in the header is a simple drawn stand-in. To use the official logo, add `assets/logo.png` and replace the `<svg><use href="#logo"/></svg>` inside each `.brand-mark` with `<img src="assets/logo.png" alt="">`.
+- **Logo**: `assets/logo.png` (cropped from the @ibuberdaya.uk profile picture) is used in the header and footer; `assets/favicon.svg` wraps it as a round icon. Replace `assets/logo.png` with a higher-resolution original if you have one.
 
 Run locally: `python3 -m http.server` and open http://localhost:8000.
 

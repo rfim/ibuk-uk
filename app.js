@@ -83,6 +83,8 @@ const EN = {
   "j1.t": "Follow us", "j1.d": "Events, news and stories are on Instagram first.",
   "j2.t": "Come to an event", "j2.d": "Join a meet-up, Mom Talks or a family gathering, on your own or with the family.", "j2.b": "See events",
   "j3.t": "Volunteer", "j3.d": "Help one of our seven teams. No experience needed, just the wish to share.",
+  "sij.p": "Missing home cooking? Order food from the Stirring in Joy kitchen.",
+  "sij.b": "Order food", "sij.f": "Stirring in Joy · order food",
   "faq.h": "Frequently asked questions",
   "q1": "Who can join IBUK?", "a1": "Any Indonesian mother living in the United Kingdom, whether studying, working or at home, in any city.",
   "q2": "Is there a membership fee?", "a2": "Most IBUK activities are open and free. If an event has a fee, we announce it on Instagram.",
