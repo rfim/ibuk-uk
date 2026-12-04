@@ -44,19 +44,33 @@ const EN = {
   "skip": "Skip to content",
   "bar.text": "Year-End Family Gathering · 20 December 2026, London & Zoom.",
   "bar.link": "RSVP now",
-  "nav.about": "About", "nav.programs": "Programmes", "nav.events": "Events", "nav.team": "Team", "nav.join": "Join",
+  "nav.about": "About", "nav.programs": "Programmes", "nav.events": "Events", "nav.team": "Team", "nav.join": "Join", "nav.stories": "Stories", "nav.login": "Sign in",
   "hero.eyebrow": "Indonesian mothers' community in the UK",
   "hero.h1a": "Connect, learn,", "hero.h1b": "and", "hero.h1c": "grow together.",
   "hero.lead": "IBUK is a home for Indonesian mothers across the United Kingdom. A place to share stories, lift each other up and learn something new: far from home, but never alone.",
-  "cta.volunteer": "Volunteer with us", "pr.spotify": "Listen on Spotify", "cta.about": "Meet IBUK",
-  "proof.f": "Instagram followers", "proof.t": "volunteer teams", "proof.v": "volunteer mums",
+  "cta.volunteer": "Volunteer with us", "pr.spotify": "Listen here", "cta.read": "Read mums' stories", "cta.join": "Join the community",
+  "proof.s": "stories from mums abroad", "proof.t": "volunteer teams", "proof.v": "volunteer mums",
   "ev.next": "Next event", "ev.when": "Sunday, 20 December 2026 · 2 pm", "ev.zoom": "Also on Zoom", "ev.more": "Find out more",
   "strip.h": "Working with", "strip.diaspora": "Indonesian diaspora in the UK",
   "about.eyebrow": "About us", "about.h": "What is IBUK?",
-  "about.lead": "IBUK (Ibu Berdaya di UK, Empowered Mothers in the UK) is a community where Indonesian mothers in the UK can connect, learn and grow together. It is run entirely by volunteers: mothers, for mothers.",
-  "p1.t": "Connect", "p1.d": "Meet other Indonesian mothers near you, from London to Edinburgh, in person and online.",
-  "p2.t": "Learn", "p2.d": "Talks, classes and practical guides on life, parenting and work in the UK.",
-  "p3.t": "Grow", "p3.d": "A safe space to support each other, look after your mental health and develop yourself.",
+  "st.eyebrow": "IBUK Stories", "st.h": "Every mum has a", "st.h2": "story.",
+  "st.lead": "Short stories from Indonesian mothers in the UK: on moving abroad, parenting, studying and growing. Read, send a hug, then write your own. Stories are written in Indonesian.",
+  "st.all": "Read all stories", "st.write": "Write your story",
+  "bk.eyebrow": "The IBUK book", "bk.b": "Order the book", "bk.more": "Meet the authors",
+  "bk.p": "A collection of stories by Indonesian mothers living in the UK, written by the mums themselves. Rp135,000, delivered to addresses in Indonesia.",
+  "about.lead": "Ibu Berdaya di UK (IBUK, Empowered Mothers in the UK) is a community that offers a safe and supportive space for Indonesian mothers living in the UK.",
+  "about.lead2": "IBUK is a place to support one another, share stories and experiences, learn together, and grow as mothers and as individuals.",
+  "vis.k": "Vision", "vis.t": "To build a community where Indonesian mothers living in the UK can feel more confident and never feel alone.",
+  "mis.k": "Mission",
+  "m1": "Support one another to grow together",
+  "m2": "Share stories, make life easier and strengthen each other",
+  "m3": "Build friendships, ease loneliness and create a community where mothers feel heard",
+  "lg.k": "What our logo means",
+  "lg1.t": "Mother and child silhouette", "lg1.d": "Warm affection that gives strength.",
+  "lg2.t": "UK flag", "lg2.d": "A place to grow, be empowered and contribute.",
+  "lg3.t": "Indonesian flag", "lg3.d": "Holding firmly to our Indonesian identity.",
+  "lg4.t": "Leaves", "lg4.d": "The process of growing, developing and giving meaning.",
+  "lg5.t": "The colour green", "lg5.d": "A symbol of resilience and empowerment.",
   "st.1": "mums for mums",
   "col.a": "Far from home,", "col.b": "never alone.",
   "col.p": "From casual chats to mental health training, IBUK is here for every chapter of your life in Britain.",
@@ -80,23 +94,32 @@ const EN = {
   "team.eyebrow": "Our team", "team.h": "Meet the", "team.h2": "volunteer mums.",
   "team.lead": "IBUK is run by mothers who make time between studying, working and looking after their families.",
   "join.eyebrow": "Join", "join.h": "There's a place for you here.",
-  "j1.t": "Join the WhatsApp group", "j1.d": "Fill in a short form to join the IBUK community WhatsApp group.", "j1.b": "WhatsApp join form",
+  "j1.t": "Join the community", "j1.d": "Fill in the sign-up form on this site. Once you are verified, the IBUK WhatsApp group links appear on your member page.", "j1.b": "Sign up",
   "j2.t": "Come to an event", "j2.d": "Join a meet-up, Mom Talks or a family gathering, on your own or with the family.", "j2.b": "See events",
   "j3.t": "Volunteer", "j3.d": "Pick one of six teams. No experience needed, just the wish to share.",
   "sij.p": "Missing home cooking? Order food from the Stirring in Joy kitchen.",
   "sij.b": "Order food", "sij.n": "London only · limited", "sij.f": "Stirring in Joy · order food",
-  "lk.eyebrow": "Links", "lk.h": "All IBUK links",
-  "lk.vol": "Become an IBUK volunteer", "lk.cast": "Mom Cast IBUK", "lk.wa": "Join the IBUK WhatsApp community",
-  "lk.book": "Order the book Rumah di Rantau", "lk.rsvp": "RSVP Year-End Gathering", "lk.ig": "IBUK on Instagram",
-  "lk.wa2": "IBUK WhatsApp group", "lk.book2": "Book: Rumah di Rantau",
+  "lk.eyebrow": "Services", "lk.h": "Everything in one place",
+  "lk.lead": "No need to jump to another form. Everything is filled in right here on the IBUK site (forms are in Indonesian).",
+  "lk.story": "Read &amp; write IBUK Stories", "lk.story.s": "Hug and reply to stories",
+  "lk.wa": "Join the community &amp; IBUK WhatsApp group", "lk.wa.s": "Member form",
+  "lk.rsvp": "RSVP Year-End Gathering", "lk.rsvp.s": "20 Dec 2026 · London &amp; Zoom",
+  "lk.book": "Order the book Rumah di Rantau",
+  "lk.vol": "Become an IBUK volunteer", "lk.vol.s": "6 teams",
+  "lk.cast": "Mom Cast IBUK", "lk.cast.s": "Podcast · play here",
+  "lk.member": "Member page", "lk.member.s": "Your status, events and orders",
+  "lk.ig": "IBUK on Instagram", "lk.book2": "Book: Rumah di Rantau",
   "faq.h": "Frequently asked questions",
   "q1": "Who can join IBUK?", "a1": "Any Indonesian mother living in the United Kingdom, whether studying, working or at home, in any city.",
   "q2": "Is there a membership fee?", "a2": "Most IBUK activities are open and free. If an event has a fee, we announce it on Instagram.",
   "q3": "I don't live in London. Can I still take part?", "a3": "Of course. Many activities are online on Zoom, and meet-ups happen in different cities.",
-  "q4": "How do I become a volunteer?", "a4": "Fill in the form at bit.ly/DaftarVolunteerIBUK and the Membership & Outreach team will be in touch.",
+  "q4": "How do I become a volunteer?", "a4": 'Fill in the <a href="relawan/">volunteer form</a> on this site and pick the teams you are interested in. The IBUK team will contact you on WhatsApp for an introduction session.',
+  "q5": "How do I get into the IBUK WhatsApp group?", "a5": 'Fill in the <a href="gabung/">member form</a>. Once the Membership team has verified your sign-up, the group links appear on your member page.',
+  "q6": "Who can write in IBUK Stories?", "a6": "Any member. Stories from verified members are published straight away; others are reviewed by the IBUK team first. Anyone can read without signing in.",
+  "q7": "How is my data used?", "a7": 'We explain the details on the <a href="privasi/">Privacy</a> page.',
   "foot.h": "Empowered mothers, happy families.",
   "foot.p": "A community for Indonesian mothers in the United Kingdom to connect, learn and grow together.",
-  "foot.explore": "Explore", "foot.contact": "Connect",
+  "foot.explore": "Explore", "foot.contact": "Connect", "foot.login": "Member sign-in", "foot.privacy": "Privacy",
   "foot.made": 'Made with <span class="heart">♥</span> for Indonesian mothers in the UK',
 };
 
@@ -115,6 +138,8 @@ function setLang(l) {
   });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
   renderTeam();
+  syncAcct();
+  renderCast();
   try { localStorage.setItem("ibuk-lang", l); } catch (e) {}
 }
 
@@ -203,6 +228,56 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.
 document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 
 document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* ---- signed-in members: "Masuk" links become a link to the member page ---- */
+let acctName = null;
+function syncAcct() {
+  if (!acctName) return;
+  document.querySelectorAll(".acct-link").forEach(a => {
+    a.href = "anggota/";
+    a.textContent = a.classList.contains("nav-login") ? acctName : (lang === "en" ? "Member page" : "Halaman anggota");
+  });
+}
+const api = typeof IBUK !== "undefined" ? IBUK : null;   /* app/ibuk.js; the page still works without it */
+if (api) api.session().then(u => { if (u) { acctName = (u.name || (lang === "en" ? "My page" : "Akun saya")).split(" ")[0]; syncAcct(); } });
+
+/* ---- latest stories from the microblog (static cards in the HTML are the fallback) ---- */
+const storiesEl = document.getElementById("home-stories");
+if (api && storiesEl) api.api("/stories_feed?select=id,author_name,author_city,title,body,topic,source,slug,photo,hug_count,reply_count&status=eq.published&order=published_at.desc&limit=6").then(rows => {
+  if (!rows || !rows.length) return;
+  const e = api.esc;
+  storiesEl.innerHTML = rows.map(s => {
+    const meta = [s.hug_count ? `🤍 ${s.hug_count}` : "", s.reply_count ? `💬 ${s.reply_count}` : ""].filter(Boolean).join(" · ");
+    return `<a class="scard" href="cerita/#${e(s.slug || "c" + s.id)}"><span class="scard-top">${api.avatar(s.author_name, s.photo)}<span><b>${e(s.author_name)}</b><small>${e(s.source === "book" ? "Rumah di Rantau" : s.author_city || "UK")}</small></span></span>${s.title ? `<h3>${e(s.title)}</h3>` : ""}<p>${e(s.body)}</p><span class="scard-foot"><span class="chip">${e(s.topic || "Cerita")}</span><span>${meta}</span></span></a>`;
+  }).join("");
+}).catch(() => {});
+
+/* ---- Mom Cast: the Spotify player loads only when asked for ---- */
+const castBtn = document.querySelector(".cast-btn");
+const castBox = document.getElementById("cast-player");
+const SHOW = "3X0q2swq9qjsobljjqjM91";
+function renderCast() {
+  if (!castBox || castBox.hidden) return;
+  const link = castBox.querySelector("p a");
+  if (link) link.textContent = lang === "en" ? "Open in Spotify ↗" : "Buka di Spotify ↗";
+}
+function openCast(focus) {
+  if (castBox.hidden) {
+    castBox.hidden = false;
+    castBtn.setAttribute("aria-expanded", "true");
+    if (!castBox.firstChild) castBox.innerHTML = `<iframe src="https://open.spotify.com/embed/show/${SHOW}" title="Mom Cast IBUK" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><p><a href="https://open.spotify.com/show/${SHOW}" target="_blank" rel="noopener"></a></p>`;
+    renderCast();
+  }
+  if (focus) { castBtn.scrollIntoView({ block: "center", behavior: "smooth" }); castBtn.focus({ preventScroll: true }); }
+}
+if (castBtn) {
+  castBtn.addEventListener("click", () => {
+    if (castBox.hidden) openCast(false);
+    else { castBox.hidden = true; castBtn.setAttribute("aria-expanded", "false"); }
+  });
+  document.querySelectorAll("[data-cast-open]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); openCast(true); }));
+  if (location.hash === "#momcast") openCast(false);
+}
 
 let saved = "id";
 try { saved = localStorage.getItem("ibuk-lang") || "id"; } catch (e) {}
