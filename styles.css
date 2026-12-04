@@ -103,6 +103,12 @@ html[data-mode="dark"] .mode-btn .i-moon { display: none; }
 .foot .brand-mark { width: 64px; height: 64px; }
 .brand-word { font-family: var(--display); font-size: 1.45rem; letter-spacing: .06em; line-height: 1; }
 .brand-word small { display: block; font-family: var(--sans); font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; opacity: .7; margin-top: 3px; }
+/* header brand: logo on top, wordmark centred underneath */
+.nav-pill .brand, .brand-m { flex-direction: column; gap: 4px; padding: 2px 20px; }
+.nav-pill .brand-mark, .brand-m .brand-mark { width: 42px; height: 42px; }
+.nav-pill .brand-word, .brand-m .brand-word { font-size: .82rem; letter-spacing: .3em; margin-right: -.3em; text-align: center; }
+.nav-pill .brand-word small { display: none; }
+.nav-pill { border-radius: 40px; }
 .nav-r { display: flex; align-items: center; gap: 8px; }
 .menu-btn { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(18,52,31,.85); cursor: pointer; place-items: center; }
 .menu-btn span { display: block; width: 18px; height: 2px; background: var(--cream); margin: 2px auto; border-radius: 2px; transition: transform .2s; }
@@ -416,6 +422,7 @@ html[data-mode="dark"] .links .cast-player a { color: var(--gold-l); }
   .nav-inner { gap: 8px; }
 }
 @media (min-width: 861px) { .brand-m { display: none !important; } }
+@media (min-width: 361px) and (max-width: 860px) { .brand-m { position: absolute; left: 50%; transform: translateX(-50%); padding: 2px 0; } }
 @media (max-width: 640px) {
   .ed { padding: 80px 0; }
   .cards, .join { grid-template-columns: 1fr; }

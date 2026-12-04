@@ -119,21 +119,31 @@ const IBUK = (() => {
     t.textContent = msg; t.classList.add("show");
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3200);
   }
-  const NAV = [["cerita", "Cerita"], ["rsvp", "Acara"], ["buku", "Buku"], ["relawan", "Relawan"], ["gabung", "Gabung"]];
+  /* Same header as the home page (styles.css .nav): pill nav with the logo in the middle,
+     Masuk + Gabung on the right while signed out, and the menu button on small screens. */
+  const NAV_L = [["cerita", "Cerita"], ["rsvp", "Acara"]], NAV_R = [["buku", "Buku"], ["relawan", "Relawan"]];
   function shell(page) {
     const root = document.documentElement;
     document.body.classList.add("app");
+    const nl = ([k, l], extra = "") => `<a class="nl${extra}" href="${ROOT}${k}/"${k === page ? ' aria-current="page"' : ""}>${l}</a>`;
+    const brand = cls => `<a href="${ROOT}" class="brand${cls}" aria-label="IBUK, ke beranda"><span class="brand-mark"><img src="${ROOT}assets/logo.png" alt=""></span><span class="brand-word">IBUK</span></a>`;
     const top = document.createElement("header");
-    top.className = "app-top";
-    top.innerHTML = `<div class="wrap">
-      <a class="brand" href="${ROOT}" aria-label="IBUK, ke beranda"><span class="brand-mark"><img src="${ROOT}assets/logo.png" alt=""></span><span class="brand-word">IBUK</span></a>
-      <nav class="app-nav" aria-label="Utama">${NAV.map(([k, l]) => `<a href="${ROOT}${k}/"${k === page ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
-      <button type="button" class="mode-btn" aria-label="Mode gelap" aria-pressed="${root.dataset.mode === "dark"}">
+    top.className = "nav"; top.id = "nav";
+    top.innerHTML = `<div class="wrap nav-inner">
+      <div class="util-pill"><button type="button" class="mode-btn" aria-label="Mode gelap" aria-pressed="${root.dataset.mode === "dark"}">
         <svg class="i-moon" viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 13A8 8 0 0 1 15 3z" fill="currentColor"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
-      </button>
-      <a class="acct out" id="acct" href="${ROOT}masuk/">Masuk</a></div>`;
+      </button></div>
+      ${brand(" brand-m")}
+      <nav class="nav-pill" aria-label="Utama">${NAV_L.map(x => nl(x)).join("")}${brand("")}${NAV_R.map(x => nl(x)).join("")}${nl(["gabung", "Gabung"], " nl-m")}<a class="nl nl-m acct-link" href="${ROOT}masuk/"${page === "masuk" ? ' aria-current="page"' : ""}>Masuk</a></nav>
+      <div class="nav-r">
+        <a href="${ROOT}masuk/" class="nav-login acct-link">Masuk</a>
+        <a href="${ROOT}gabung/" class="pbtn pbtn-sm pbtn-gold join-btn"><span class="pbtn-t">Gabung</span><span class="pbtn-i"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div></div>`;
     document.body.prepend(top);
+    const menu = top.querySelector(".menu-btn");
+    menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(top.classList.toggle("open"))));
     const foot = document.createElement("footer");
     foot.className = "app-foot";
     foot.innerHTML = `<div class="wrap"><span>© ${new Date().getFullYear()} IBUK · Ibu Berdaya di UK</span><span><a href="${ROOT}">Beranda</a> · <a href="${ROOT}privasi/">Privasi</a> · <a href="https://www.instagram.com/ibuberdaya.uk/" target="_blank" rel="noopener">Instagram</a></span></div>`;
@@ -146,9 +156,11 @@ const IBUK = (() => {
     });
     session().then(u => {
       if (!u) return;
-      const a = document.getElementById("acct");
-      a.className = "acct"; a.href = ROOT + "anggota/";
-      a.innerHTML = `${avatar(u.name)}<span class="nm">${esc((u.name || "Akun").split(" ")[0])}</span>`;
+      top.querySelectorAll(".acct-link").forEach(a => {
+        a.href = ROOT + "anggota/";
+        a.textContent = a.classList.contains("nav-login") ? (u.name || "Akun saya").split(" ")[0] : "Halaman anggota";
+        if (page === "anggota") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
     });
   }
 

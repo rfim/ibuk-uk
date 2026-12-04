@@ -2,26 +2,12 @@
    Builds on ../styles.css tokens; same pills, cards and type as the public site. */
 
 body.app { background: var(--paper); min-height: 100vh; display: flex; flex-direction: column; }
-.app-top { background: var(--hdr); color: var(--cream); position: sticky; top: 0; z-index: 50; }
-.app-top .wrap { display: flex; align-items: center; gap: 14px; min-height: 64px; }
-.app-top .brand { padding: 0; color: var(--cream); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-.app-top .brand-mark { width: 38px; height: 38px; }
-.app-top .brand-word { font: 400 1.25rem var(--display); letter-spacing: .04em; }
-.app-nav { display: flex; gap: 2px; margin-left: 10px; overflow-x: auto; scrollbar-width: none; flex: 1; }
-.app-nav::-webkit-scrollbar { display: none; }
-.app-nav a { color: rgba(251,243,223,.78); text-decoration: none; font: 500 13.5px var(--sans); padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
-.app-nav a:hover { color: var(--cream); background: rgba(251,243,223,.08); }
-.app-nav a[aria-current="page"] { color: #1d2a21; background: var(--gold); font-weight: 600; }
-.acct { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px; background: rgba(251,243,223,.1); border: 1px solid rgba(251,243,223,.2); color: var(--cream); text-decoration: none; font: 600 13px var(--sans); white-space: nowrap; flex: none; }
-.acct.out { padding: 8px 16px; background: var(--gold); color: #1d2a21; border-color: transparent; }
-.acct .av { width: 28px; height: 28px; font-size: 11px; }
-.app-top .mode-btn { flex: none; }
-@media (max-width: 720px) {
-  .app-top .wrap { flex-wrap: wrap; padding-top: 8px; padding-bottom: 0; row-gap: 4px; }
-  .app-top .brand { flex: 1; }
-  .app-nav { order: 5; flex: 0 0 calc(100% + 44px); margin: 0 -22px; padding: 4px 14px 8px; justify-content: space-between; }
-  .acct span.nm { display: none; } .acct:not(.out) { padding: 5px; }
-}
+/* header: the home page's .nav (styles.css), as a solid sticky bar instead of floating over a hero */
+body.app .nav { position: sticky; background: var(--hdr); }
+body.app .nav::after { display: none; }
+body.app .util-pill, body.app .nav-pill { background: rgba(251,243,223,.06); box-shadow: none; }
+.nav-pill a.nl[aria-current="page"], .nav-login[aria-current="page"] { background: var(--gold); color: #1d2a21; font-weight: 600; }
+@media (max-width: 860px) { body.app .nav-pill { background: rgba(18,52,31,.98); box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); } }
 
 .app-main { flex: 1; padding: 34px 0 80px; }
 .narrow { max-width: 680px; margin: 0 auto; }
@@ -56,7 +42,7 @@ html[data-mode="dark"] .chip.green { background: #1f4a31; color: #cfe6d3; } html
 .btn.danger { background: transparent; border-color: #e3b4bd; color: #a3213d; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--green-2); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 html[data-mode="dark"] .linkbtn { color: var(--gold-l); }
-:where(.btn, .linkbtn, .opt, input, textarea, select, .app-nav a, .acct, .hug, .tchip):focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+:where(.btn, .linkbtn, .opt, input, textarea, select, .hug, .tchip):focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* forms */
 .f { display: grid; gap: 18px; }
