@@ -84,7 +84,7 @@ const EN = {
   "j2.t": "Come to an event", "j2.d": "Join a meet-up, Mom Talks or a family gathering, on your own or with the family.", "j2.b": "See events",
   "j3.t": "Volunteer", "j3.d": "Help one of our seven teams. No experience needed, just the wish to share.",
   "sij.p": "Missing home cooking? Order food from the Stirring in Joy kitchen.",
-  "sij.b": "Order food", "sij.f": "Stirring in Joy · order food",
+  "sij.b": "Order food", "sij.n": "London only · limited", "sij.f": "Stirring in Joy · order food",
   "faq.h": "Frequently asked questions",
   "q1": "Who can join IBUK?", "a1": "Any Indonesian mother living in the United Kingdom, whether studying, working or at home, in any city.",
   "q2": "Is there a membership fee?", "a2": "Most IBUK activities are open and free. If an event has a fee, we announce it on Instagram.",
@@ -171,7 +171,15 @@ menuBtn.addEventListener("click", () => {
 });
 document.querySelectorAll(".nav-pill a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }));
 
-const onScroll = () => nav.classList.toggle("scrolled", scrollY > 40);
+const sijTab = document.querySelector(".sij-tab");
+const sijSec = document.getElementById("stirring-in-joy");
+const hero = document.getElementById("top");
+const onScroll = () => {
+  nav.classList.toggle("scrolled", scrollY > 40);
+  const r = sijSec.getBoundingClientRect();
+  const nearStrip = r.top < innerHeight && r.bottom > 0;
+  sijTab.classList.toggle("show", scrollY > hero.offsetHeight * .8 && !nearStrip);
+};
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
