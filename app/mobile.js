@@ -16,16 +16,23 @@
     cal: "M5 6h14v14H5zM5 10h14M9 3v4M15 3v4", book: "M6 4h12v16H6zM9.5 4v16", mic: "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4", heart: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z",
     chat: "M4 5h16v11H10l-5 4v-4H4z", link: "M9 15l6-6M10.5 6.5l1-1a4 4 0 0 1 5.7 5.7l-1 1M13.5 17.5l-1 1a4 4 0 0 1-5.7-5.7l1-1", shield: "M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z",
     moon: "M15 3a9 9 0 1 0 6 13A8 8 0 0 1 15 3z", globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", out: "M10 5H5v14h5M14 8l4 4-4 4M18 12H9", share: "M12 15V4m0 0L8 8m4-4l4 4M5 13v6h14v-6",
+    fold: "M4 6l8 2 8-2v13l-8 2-8-2zM12 8v13", plus: "M5 5h14v14H5zM12 9v6M9 12h6", check: "M5 12.5l4.5 4.5L19 7.5", dots: "M12 4.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 17.4a1 1 0 1 0 0 2 1 1 0 0 0 0-2z", get: "M12 4v10m0 0l-4-4m4 4l4-4M5 19h14",
   };
 
   /* ====================================================================================================
      On a computer: choose a device, then show the app inside it. The app itself runs in the iframe
      (same page, ?framed=1), so its own phone layout and media queries apply unchanged.
      ==================================================================================================== */
+  /* Sizes are CSS pixels. iPhone Duo: Apple's published pixel sizes (inner 1878 x 2670, outer 1398 x 2034) at 3x.
+     Galaxy Z Fold: the Chrome DevTools preset. Galaxy Z Flip: 1080 x 2640 at its 2.625 density. A device with
+     `shut` folds: the frame shows the inner screen when open and the outer one when closed. */
   const DEV = {
-    "iphone-15": { name: "iPhone 15 Pro", w: 393, h: 852, r: 54, bar: 50, cut: "pill", home: true },
-    "iphone-se": { name: "iPhone SE", w: 375, h: 667, r: 38, bar: 24, cut: "", home: false },
-    "galaxy-s24": { name: "Galaxy S24", w: 360, h: 780, r: 40, bar: 36, cut: "dot", home: true },
+    "iphone-15": { name: "iPhone 15 Pro", os: "ios", w: 393, h: 852, r: 54, bar: 50, cut: "pill", home: true },
+    "iphone-se": { name: "iPhone SE", os: "ios", w: 375, h: 667, r: 38, bar: 24, cut: "", home: false },
+    "iphone-duo": { name: "iPhone Duo", os: "ios", fold: "v", w: 626, h: 890, r: 46, bar: 44, cut: "dot", home: true, shut: { w: 466, h: 678, r: 46, bar: 44, cut: "dot" } },
+    "galaxy-s24": { name: "Galaxy S24", os: "android", w: 360, h: 780, r: 40, bar: 36, cut: "dot", home: true },
+    "z-flip": { name: "Galaxy Z Flip", os: "android", fold: "h", w: 412, h: 1006, r: 46, bar: 38, cut: "dot", home: true },
+    "z-fold": { name: "Galaxy Z Fold", os: "android", fold: "v", w: 690, h: 829, r: 34, bar: 34, cut: "", home: true, shut: { w: 344, h: 882, r: 34, bar: 36, cut: "dot" } },
   };
   const framed = window.self !== window.top;
   const big = matchMedia("(min-width: 700px) and (hover: hover) and (pointer: fine)").matches;
@@ -41,7 +48,7 @@
     d.setAttribute("aria-labelledby", "pv-h");
     d.innerHTML = `<p class="pv-k">Mode aplikasi</p><h2 id="pv-h">Mau dibuka seperti perangkat apa?</h2>
       <p class="pv-p">Di HP, aplikasi menyesuaikan sendiri. Di komputer, pilih perangkat untuk melihat tampilannya.</p>
-      <div class="pv-opts">${Object.entries(DEV).map(([k, v]) => `<button type="button" data-k="${k}"${k === current ? ' aria-current="true"' : ""}><span class="pv-oi">${ic(I.phone, 20)}</span><span><b>${v.name}</b><small>${v.w} × ${v.h}</small></span>${ic(I.chev, 16)}</button>`).join("")}
+      <div class="pv-opts">${Object.entries(DEV).map(([k, v]) => `<button type="button" data-k="${k}"${k === current ? ' aria-current="true"' : ""}><span class="pv-oi">${ic(v.fold ? I.fold : I.phone, 20)}</span><span><b>${v.name}</b><small>${v.w} × ${v.h}${v.shut ? ` · dilipat ${v.shut.w} × ${v.shut.h}` : v.fold ? " · lipat" : ""}</small></span>${ic(I.chev, 16)}</button>`).join("")}
         <button type="button" data-k="full"${current === "full" ? ' aria-current="true"' : ""}><span class="pv-oi dark">${ic(I.screen, 20)}</span><span><b>Sesuaikan browser</b><small>Pakai seluruh jendela</small></span>${ic(I.chev, 16)}</button></div>
       <a class="pv-site" href="${ROOT}">Kembali ke situs IBUK</a>`;
     document.body.append(d);
@@ -49,27 +56,32 @@
     d.addEventListener("cancel", e => { if (!current) e.preventDefault(); else setTimeout(() => d.remove()); });
     d.showModal();
   }
-  function preview(key) {
-    const v = DEV[key];
+  let fit = null;
+  function preview(key, folding) {
+    const d = DEV[key], shut = !!d.shut && store.get("ibuk-fold") === "shut", v = shut ? { ...d, ...d.shut } : d;
+    const label = d.name + (d.shut ? (shut ? " · tertutup" : " · terbuka") : "");
     document.body.classList.add("pv-on");
     mount.innerHTML = `<div class="pv">
-      <button type="button" class="pv-pill" id="pv-change"><b>Pratinjau</b>${ic(I.phone, 16)}<span>${v.name}</span><small>· ganti</small>${ic(I.down, 14)}</button>
-      <div class="pv-box" id="pv-box"><div class="pv-dev" id="pv-dev" style="width:${v.w}px;height:${v.h}px;border-radius:${v.r}px">
+      <div class="pv-top"><button type="button" class="pv-pill" id="pv-change"><b>Pratinjau</b>${ic(d.fold ? I.fold : I.phone, 16)}<span>${d.name}</span><small>· ganti</small>${ic(I.down, 14)}</button>
+        ${d.shut ? `<button type="button" class="pv-pill" id="pv-fold" aria-pressed="${shut}">${ic(I.fold, 16)}<span>${shut ? "Buka lipatan" : "Lipat"}</span></button>` : ""}</div>
+      <div class="pv-box${folding ? " pv-anim " + d.fold : ""}" id="pv-box"><div class="pv-dev" id="pv-dev" style="width:${v.w}px;height:${v.h}px;border-radius:${v.r}px">
         <div class="pv-bar" style="height:${v.bar}px"><span>9:41</span>${v.cut ? `<i class="pv-cut ${v.cut}"></i>` : ""}<span class="pv-sig"><i></i><i></i><i></i><b></b></span></div>
-        <iframe title="Aplikasi IBUK di ${v.name}" src="${location.pathname}?framed=1${location.hash}"></iframe>
-        ${v.home ? '<i class="pv-home"></i>' : ""}
+        <iframe title="Aplikasi IBUK di ${label}" src="${location.pathname}?framed=1&os=${d.os}${location.hash}"></iframe>
+        ${v.home ? '<i class="pv-home"></i>' : ""}${d.fold && !shut ? `<i class="pv-crease ${d.fold}"></i>` : ""}
       </div></div>
       <p class="pv-cap" id="pv-cap"></p>
       <a class="pv-site" href="${ROOT}">Kembali ke situs IBUK</a>
     </div>`;
     const box = mount.querySelector("#pv-box"), dev = mount.querySelector("#pv-dev"), cap = mount.querySelector("#pv-cap");
-    const fit = () => {
+    if (fit) removeEventListener("resize", fit);
+    fit = () => {
       const W = v.w + 20, H = v.h + 20, s = Math.min(1, (innerHeight - 150) / H, (innerWidth - 40) / W);
       dev.style.transform = `scale(${s})`; box.style.width = W * s + "px"; box.style.height = H * s + "px";
-      cap.textContent = `${v.name} · ${v.w}×${v.h} · ${Math.round(s * 100)}%`;
+      cap.textContent = `${label} · ${v.w}×${v.h} · ${Math.round(s * 100)}%`;
     };
     fit(); addEventListener("resize", fit);
     mount.querySelector("#pv-change").addEventListener("click", () => chooser(() => location.reload(), key));   /* the choice is stored; a reload starts that view clean */
+    mount.querySelector("#pv-fold")?.addEventListener("click", () => { store.set("ibuk-fold", shut ? "open" : "shut"); preview(key, true); });
   }
   function route(key) {
     document.body.classList.remove("pv-on", "ma-wide");
@@ -100,6 +112,12 @@
   const lede = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); if (t.length <= n) return t; const c = t.slice(0, n); return c.slice(0, Math.max(c.lastIndexOf(" "), n * .6)).replace(/[\s,;:.]+$/, "") + "…"; };
   const head = s => s.title || lede(s.body, 80);
 
+  /* saving the app to the home screen: Android Chrome can offer its own install prompt, everything else gets the steps */
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const OS = new URLSearchParams(location.search).get("os") || (/android/i.test(navigator.userAgent) ? "android" : "ios");
+  let offer = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); offer = e; });
+
   let started = false;
   async function start() {
     if (started) return; started = true;
@@ -109,13 +127,15 @@
         <button type="button" class="ma-me" data-go="anggota" aria-label="Akun dan kartu anggota">${ic("M12 12a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2zM5 19.5c.9-3.4 3.6-5.2 7-5.2s6.1 1.8 7 5.2", 20)}</button>
       </header>
       <main class="ma-main" id="ma-view" tabindex="-1"><div class="skel"></div><div class="skel" style="height:300px"></div></main>
-      <nav class="ma-nav" aria-label="Bagian aplikasi">
+      <nav class="ma-nav" aria-label="Bagian aplikasi" data-tab="">
+        <span class="ma-glass" aria-hidden="true"><i class="ma-lens"></i><i class="ma-sheen"></i></span>
         <button type="button" class="ma-tab" data-go="beranda">${ic(I.home)}<span>Beranda</span></button>
         <span class="ma-mid"><button type="button" class="ma-fab" data-act="tulis" aria-label="Tulis cerita">${ic(I.pen, 24)}</button><small aria-hidden="true">Tulis</small></span>
         <button type="button" class="ma-tab" data-go="anggota">${ic(I.card)}<span>Anggota</span></button>
       </nav>
       <dialog class="ma-sheet" id="ma-sheet"></dialog>`;
-    const view = mount.querySelector("#ma-view"), sheet = mount.querySelector("#ma-sheet"), me = mount.querySelector(".ma-me");
+    const view = mount.querySelector("#ma-view"), sheet = mount.querySelector("#ma-sheet"), me = mount.querySelector(".ma-me"), nav = mount.querySelector(".ma-nav");
+    const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
     const S = { user: null, prof: null, stories: [], mine: new Set(), mem: null, tab: "", failed: "" };
 
     /* ---------- sheets: the reader, the composer and the member lists slide up over the tab ---------- */
@@ -147,6 +167,7 @@
       else if (st === "pending") P.push(card(ic(I.shield, 20), "Pendaftaran sedang diverifikasi", "Biasanya 1–3 hari.", "Lihat", "#anggota"));
       if (d >= 0) P.push(card(`<b class="ma-pr-d">${EVENT.date[2]}<small>Des</small></b>`, EVENT.title, EVENT.when, "RSVP", ROOT + "rsvp/", "ev"));
       P.push(card(`<img src="${ROOT}assets/buku/sampul.jpg" alt="" loading="lazy">`, "Rumah di Rantau", "Buku para ibu · pre-order Rp135.000", "Pesan", ROOT + "buku/", "bk"));
+      if (!standalone) P.push(card(ic(I.get, 20), "Pasang IBUK di HP", "Simpan ke layar utama, seperti aplikasi.", "Cara", "#pasang"));
       P.push(card(ic(I.mic, 20), "Mom Cast", "Podcast IBUK, dari ibu untuk ibu.", "Dengar", ROOT + "podcast/"));
       return P.join("");
     }
@@ -261,11 +282,39 @@
       f.elements.body.focus();
     }
 
+    /* ---------- Pasang di HP ---------- */
+    function install(os = OS) {
+      const step = (n, icon, t, sub) => `<li><b>${n}</b><span><strong>${t}</strong><small>${sub}</small></span><i>${ic(icon, 20)}</i></li>`;
+      const G = {
+        ios: step(1, I.globe, "Buka halaman ini di Safari", "Dari Instagram: ketuk ⋯ di pojok kanan atas, lalu “Buka di browser”.")
+          + step(2, I.share, "Ketuk tombol Bagikan", "Kotak dengan panah ke atas, di bagian bawah layar.")
+          + step(3, I.plus, "Pilih “Tambahkan ke Layar Utama”", "Gulir ke bawah kalau belum terlihat. Di iPhone berbahasa Inggris: “Add to Home Screen”.")
+          + step(4, I.check, "Ketuk “Tambah”", "Ikon IBUK muncul di layar utama dan terbuka seperti aplikasi."),
+        android: step(1, I.globe, "Buka halaman ini di Chrome", "Dari Instagram: ketuk ⋮ di pojok kanan atas, lalu “Buka di Chrome”.")
+          + step(2, I.dots, "Ketuk menu ⋮", "Tiga titik di pojok kanan atas Chrome.")
+          + step(3, I.get, "Pilih “Tambahkan ke layar utama”", "Bisa juga tertulis “Instal aplikasi”. Di HP berbahasa Inggris: “Add to Home screen”.")
+          + step(4, I.check, "Ketuk “Instal”", "Ikon IBUK muncul di layar utama dan terbuka seperti aplikasi."),
+      };
+      open(`<div class="ma-ins">
+        <div class="ma-ins-h"><img src="${ROOT}assets/icon-192.png" alt="" width="56" height="56"><div><h2>Pasang IBUK di HP</h2><p>Gratis, tanpa App Store atau Play Store.</p></div></div>
+        <p>Simpan IBUK ke layar utama supaya terbuka seperti aplikasi: layar penuh, tanpa bilah alamat.</p>
+        <div class="ma-seg" role="group" aria-label="Jenis HP"><button type="button" data-os="ios" aria-pressed="${os === "ios"}">iPhone</button><button type="button" data-os="android" aria-pressed="${os === "android"}">Android</button></div>
+        ${offer && os === "android" ? `<button type="button" class="btn gold block" data-act="pasang-kini">Pasang sekarang</button><p class="small muted" style="margin:0;text-align:center">Atau ikuti langkah berikut:</p>` : ""}
+        <ol class="ma-steps">${G[os]}</ol>
+        ${standalone ? `<p class="note" style="margin:0">IBUK sudah terpasang di perangkat ini.</p>` : ""}
+      </div>`, "Pasang aplikasi");
+    }
+    sheet.addEventListener("click", async e => {
+      const seg = e.target.closest(".ma-seg [data-os]"), now = e.target.closest('[data-act="pasang-kini"]');
+      if (seg) install(seg.dataset.os);
+      else if (now && offer) { offer.prompt(); const r = await offer.userChoice.catch(() => null); offer = null; if (r && r.outcome === "accepted") { sheet.close(); toast("IBUK terpasang di layar utama 🤍"); } else install("android"); }
+    });
+
     /* ---------- Anggota ---------- */
     const rowBtn = (k, icon, label, n) => `<button type="button" class="ma-rw" data-list="${k}"><i>${ic(icon, 18)}</i><span>${label}</span>${n != null ? `<em>${n}</em>` : ""}${ic(I.chev, 16)}</button>`;
     const rowLink = (href, icon, label, ext) => `<a class="ma-rw" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}><i>${ic(icon, 18)}</i><span>${label}</span>${ic(I.chev, 16)}</a>`;
     const more = () => `<h2 class="ma-h">Jelajahi</h2><div class="ma-rows">${rowLink(ROOT + "acara/", I.cal, "Acara IBUK")}${rowLink(ROOT + "buku/", I.book, "Buku Rumah di Rantau")}${rowLink(ROOT + "podcast/", I.mic, "Mom Cast")}${rowLink(ROOT + "relawan/", I.heart, "Jadi relawan")}${rowLink(ROOT + "tentang/", I.users, "Tentang IBUK")}</div>
-      <h2 class="ma-h">Aplikasi</h2><div class="ma-rows"><button type="button" class="ma-rw" data-act="mode"><i>${ic(I.moon, 18)}</i><span>Mode gelap</span><em>${html.dataset.mode === "dark" ? "Nyala" : "Mati"}</em></button>${rowLink(ROOT, I.globe, "Buka situs lengkap")}${S.user ? `<button type="button" class="ma-rw" data-act="out"><i>${ic(I.out, 18)}</i><span>Keluar</span></button>` : ""}</div>`;
+      <h2 class="ma-h">Aplikasi</h2><div class="ma-rows"><button type="button" class="ma-rw" data-act="pasang"><i>${ic(I.get, 18)}</i><span>Pasang di layar utama</span>${standalone ? "<em>Terpasang</em>" : ic(I.chev, 16)}</button><button type="button" class="ma-rw" data-act="mode"><i>${ic(I.moon, 18)}</i><span>Mode gelap</span><em>${html.dataset.mode === "dark" ? "Nyala" : "Mati"}</em></button>${rowLink(ROOT, I.globe, "Buka situs lengkap")}${S.user ? `<button type="button" class="ma-rw" data-act="out"><i>${ic(I.out, 18)}</i><span>Keluar</span></button>` : ""}</div>`;
     async function member() {
       if (!S.user) {
         view.innerHTML = `<div class="ma-mc ghost"><small>Kartu anggota</small><b>Belum masuk</b><p>Masuk untuk melihat kartu anggota, grup WhatsApp, RSVP, dan cerita Ibu.</p><span class="ma-mc-b"><a class="btn sm gold" href="${ROOT}masuk/?next=aplikasi">Masuk</a><a class="btn sm ghost" href="${ROOT}gabung/">Gabung komunitas</a></span></div>${more()}`;
@@ -308,9 +357,10 @@
 
     /* ---------- tabs ---------- */
     function show(t) {
-      if (t === "tulis") { history.replaceState(null, "", location.pathname + location.search + (S.tab === "anggota" ? "#anggota" : "")); if (!S.tab) show("beranda"); return compose(); }
+      if (t === "tulis" || t === "pasang") { history.replaceState(null, "", location.pathname + location.search + (S.tab === "anggota" ? "#anggota" : "")); if (!S.tab) show("beranda"); return t === "tulis" ? compose() : install(); }
       if (t !== "anggota") t = "beranda";
       S.tab = t;
+      if (nav.dataset.tab !== t) { nav.dataset.tab = t; replay(nav, "go"); }   /* the glass lens slides to the tab and a sheen crosses the bar */
       mount.querySelectorAll(".ma-tab").forEach(b => { if (b.dataset.go === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
       (t === "anggota" ? member() : Promise.resolve(home())).catch(e => { view.innerHTML = `<p class="note bad">Halaman gagal dimuat: ${esc(e.message)}. <button type="button" class="linkbtn" data-act="reload">Coba lagi</button></p>`; });
       view.scrollTop = 0; scrollTo(0, 0);
@@ -322,7 +372,8 @@
       else if (ls) list(ls.dataset.list);
       else if (act) {
         const a = act.dataset.act;
-        if (a === "tulis") compose();
+        if (a === "tulis") { if (act.classList.contains("ma-fab")) replay(act, "pop"); compose(); }
+        else if (a === "pasang") install();
         else if (a === "reload") location.reload();
         else if (a === "mode") { html.dataset.mode = html.dataset.mode === "dark" ? "light" : "dark"; store.set("ibuk-mode", html.dataset.mode); show(S.tab); }
         else if (a === "out") { await IBUK.signOut(); location.reload(); }
