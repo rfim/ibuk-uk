@@ -42,7 +42,7 @@
 .kb-text { position: relative; min-height: 300px; }
 .kb-step { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .7s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
 .kb-step.on { opacity: 1; transform: none; pointer-events: auto; }
-.kb-step .n { font: 700 1.45rem/1 var(--script); color: var(--gold-d); }
+.kb-step .n { font: italic 900 1.15rem/1 var(--script); color: var(--gold-d); }
 .kb-step h3 { margin: 8px 0 14px; font: 400 clamp(2rem, 3.6vw, 3.2rem)/1.06 var(--display); }
 .kb-step .mean { margin: 0 0 14px; padding-left: 14px; border-left: 3px solid var(--gold); font-size: 1.14rem; line-height: 1.45; font-weight: 600; color: var(--ink); max-width: 26em; }
 .kb-step p { margin: 0; max-width: 30em; font-size: 1rem; line-height: 1.65; color: var(--ink-2); }

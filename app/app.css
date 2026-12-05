@@ -22,9 +22,8 @@ body.app .util-pill, body.app .nav-pill { background: rgba(251,243,223,.06); box
 .page-head { margin-bottom: 24px; }
 .page-head .eyebrow { margin-bottom: 8px; }
 .page-head h1 { font: 400 clamp(1.9rem, 5vw, 2.7rem)/1.12 var(--display); margin: 0 0 10px; }
-.page-head h1 .script { font-size: 1.15em; color: var(--green-2); }
+.page-head h1.ph { font-size: clamp(2.8rem, 9vw, 3.9rem); line-height: 1; margin-bottom: 14px; } .page-head h1.ph-d .ph-b { letter-spacing: .06em; }
 .page-head p { color: var(--ink-2); margin: 0; max-width: 56ch; }
-html[data-mode="dark"] .page-head h1 .script { color: var(--gold-l); }
 
 .av { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; flex: none; overflow: hidden; background: linear-gradient(135deg, var(--green-2), var(--green-3)); color: var(--cream); font: 600 14px var(--sans); }
 .av img { width: 100%; height: 100%; object-fit: cover; }
@@ -157,8 +156,7 @@ body.home .app-foot { padding: 14px 0; font-size: 12.5px; }
 /* ---------- Cerita as a magazine: a cover story, short cards, and a reader over the page ---------- */
 .mag-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 18px; }
 .mag-head .eyebrow { margin-bottom: 8px; }
-.mag-head h1 { margin: 0 0 8px; font: 400 clamp(2rem, 4.4vw, 3.1rem)/1.08 var(--display); }
-.mag-head h1 .script { font-size: 1.15em; color: var(--green-2); } html[data-mode="dark"] .mag-head h1 .script { color: var(--gold-l); }
+.mag-head h1 { margin: 0 0 14px; font-size: clamp(3.4rem, 8vw, 5rem); }
 .mag-lead { margin: 0; max-width: 46ch; color: var(--ink-2); }
 .mag-page #composer { max-width: 680px; margin: 0 0 18px; }
 .mag-page .tchips { padding-bottom: 16px; }
@@ -167,7 +165,7 @@ body.home .app-foot { padding: 14px 0; font-size: 12.5px; }
 .mag-cover:hover, .mag-card:hover { transform: translateY(-3px); box-shadow: 0 26px 40px -30px rgba(22,61,40,.6); }
 .mag-cover { grid-column: span 7; grid-row: span 2; min-height: 430px; justify-content: flex-end; gap: 14px; padding: 34px 36px 30px; overflow: hidden; background: #205035; color: var(--cream); }
 .mag.solo .mag-cover { grid-column: 1 / -1; }
-.mag-cover::before { content: "\201C"; position: absolute; top: -34px; right: 20px; font: 700 15rem/1 var(--script); color: var(--gold); opacity: .22; pointer-events: none; }
+.mag-cover::before { content: "\201C"; position: absolute; top: -6px; right: 22px; font: 900 13rem/1 "Fraunces", var(--display); color: var(--gold); opacity: .22; pointer-events: none; }
 .mag-card { grid-column: span 4; gap: 10px; padding: 20px 22px 18px; background: var(--card); border: 1px solid var(--line); }
 .mag-card:hover { border-color: var(--green-3); }
 .mag-card:nth-child(2), .mag-card:nth-child(3) { grid-column: span 5; }
@@ -203,11 +201,11 @@ dialog.reader::backdrop { background: rgba(12,32,21,.62); backdrop-filter: blur(
   .mag-card, .mag-card:nth-child(2), .mag-card:nth-child(3) { grid-column: span 6; }
 }
 @media (max-width: 600px) {
-  .mag-head { align-items: flex-start; margin-bottom: 14px; } .mag-head h1 { font-size: 1.9rem; } .mag-lead { font-size: 14px; }
+  .mag-head { align-items: flex-start; margin-bottom: 14px; } .mag-head h1 { font-size: 3.3rem; margin-bottom: 12px; } .mag-lead { font-size: 14px; }
   .mag-head #write { min-height: 40px; padding: 0 16px; font-size: 13px; }
   .mag { gap: 12px; }
   .mag-cover { min-height: 0; padding: 22px 20px 20px; gap: 12px; border-radius: 22px; }
-  .mag-cover .mag-k { margin-bottom: 26px; } .mag-cover::before { font-size: 10rem; top: -22px; right: 10px; }
+  .mag-cover .mag-k { margin-bottom: 26px; } .mag-cover::before { font-size: 8.5rem; top: -4px; right: 12px; }
   .mag-cover .mag-open { font-size: 1.6rem; } .mag-cover .mag-x { font-size: 14.5px; }
   .mag-card, .mag-card:nth-child(2), .mag-card:nth-child(3) { grid-column: 1 / -1; padding: 16px 18px 14px; border-radius: 20px; }
   .mag-card .mag-x { -webkit-line-clamp: 2; } .mag-open { font-size: 1.18rem; }
@@ -223,8 +221,9 @@ body.ov-on .app-foot { padding: 12px 0; font-size: 12.5px; }
 .ov { flex: 1; min-height: 0; width: 100%; max-width: 1200px; margin: 0 auto; padding: 20px 22px 22px; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 20px; }
 .ov-a { position: relative; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 30px 38px; border-radius: 28px; background: #205035; color: var(--cream); }
 .ov-a .eyebrow { margin: 0; color: rgba(251,243,223,.7); }
-.ov-a h1 { margin: 0; font: 400 clamp(2.3rem, 4.2vw, 3.3rem)/1.04 var(--display); color: var(--cream); }
-.ov-a h1 .script { color: var(--gold); font-size: 1.2em; }
+.ov-a h1 { margin: 0; font-size: clamp(3.2rem, 5.6vw, 4.6rem); color: var(--cream); }
+.ov-a .ph-s { color: var(--gold); } .ov-a .ph-b { color: var(--cream); }
+.ov-a .chip { align-self: flex-start; background: var(--gold); color: #1d2a21; }
 .ov-lead { margin: 0; max-width: 34em; font-size: 15.5px; color: rgba(251,243,223,.86); }
 .ov-tl { counter-reset: t; list-style: none; margin: 4px 0 0; padding: 20px 0 0; display: grid; gap: 13px; border-top: 1px solid rgba(251,243,223,.16); }
 .ov-tl li { counter-increment: t; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 13px; align-items: center; }
@@ -252,21 +251,20 @@ body.ov-on .app-foot { padding: 12px 0; font-size: 12.5px; }
 .bk-art img { display: block; width: 100%; height: auto; transform: rotate(-3deg); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
 .ov-a:hover .bk-art img { transform: rotate(0deg) scale(1.02); }
 .bk-copy .chip { background: var(--gold); color: #1d2a21; }
-.bk-copy .eyebrow { margin: 14px 0 6px; }
-.bk-copy h1 { font-size: clamp(2rem, 3.5vw, 2.9rem); }
+.bk-copy h1 { margin-top: 16px; font-size: clamp(2.7rem, 4.5vw, 3.7rem); }
 .bk-sub { margin: 10px 0 12px; font: 400 1.02rem/1.35 var(--display); color: var(--gold-l); }
 .ov-a .price { margin: 0; color: var(--cream); line-height: 1.1; } .ov-a .price small { display: block; margin-top: 4px; }
 .bk-more { display: contents; } .bk-info summary { display: none; }
 .qty-row { display: flex; align-items: center; gap: 14px; } .qty-row > span { min-width: 0; line-height: 1.3; }
 .bk-facts { list-style: none; margin: 0; padding: 16px 0 0; display: grid; gap: 7px; font-size: 14px; color: rgba(251,243,223,.9); border-top: 1px solid rgba(251,243,223,.16); }
 .bk-facts li { display: flex; gap: 10px; }
-.bk-means { display: none; list-style: none; margin: 0; padding: 14px 0 0; grid-template-columns: 1fr 1fr; gap: 2px 20px; font: 500 1.25rem/1.25 var(--script); color: var(--gold-l); border-top: 1px solid rgba(251,243,223,.16); }
+.bk-means { display: none; list-style: none; margin: 0; padding: 14px 0 0; grid-template-columns: 1fr 1fr; gap: 2px 20px; font: italic 900 .98rem/1.3 var(--script); letter-spacing: -.01em; color: var(--gold-l); border-top: 1px solid rgba(251,243,223,.16); }
 @media (min-width: 901px) and (min-height: 860px) { .bk-means { display: grid; } }
 .bk-link { align-self: flex-start; color: var(--gold-l); font-weight: 600; font-size: 14.5px; text-underline-offset: 4px; }
 @media (max-width: 900px) {
   .ov { grid-template-columns: 1fr; padding: 12px 14px 26px; gap: 12px; }
   .ov-a { padding: 16px 18px; border-radius: 22px; gap: 10px; overflow: visible; }
-  .ov-a h1 { font-size: clamp(1.7rem, 7.4vw, 2.2rem); }
+  .ov-a h1 { font-size: 2.7rem; }
   .ov-lead { font-size: 13.5px; line-height: 1.5; } .ov-more, .ov-tl { display: none; }
   .ov-b { padding: 16px; border-radius: 22px; }
   .ov-form [data-step] { overflow: visible; gap: 12px; }
@@ -274,7 +272,7 @@ body.ov-on .app-foot { padding: 12px 0; font-size: 12.5px; }
   .opts.two { gap: 8px; } .opts.two .opt { padding: 10px; gap: 8px; } .opts.two .opt b { font-size: 14.5px; } .d-l { display: none; } .d-s { display: inline; }
   .bk-top { grid-template-columns: 62px minmax(0, 1fr); gap: 14px; }
   .bk-art img { transform: rotate(-2deg); }
-  .bk-copy .chip, .bk-copy .eyebrow, .bk-sub { display: none; } .bk-copy h1 { font-size: 1.55rem; }
+  .bk-copy .chip, .bk-sub { display: none; } .bk-copy h1 { margin-top: 0; font-size: 2rem; } .bk-copy .ph-s { margin-bottom: 2px; font-size: 11px; }
   .ov-a .price { margin-top: 4px; font-size: 1.3rem; } .ov-a .price small { font-size: 12px; margin-top: 2px; }
   .bk-more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding-top: 10px; border-top: 1px solid rgba(251,243,223,.16); }
   .bk-info summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font: 600 13.5px var(--sans); color: var(--cream); }
@@ -290,14 +288,14 @@ body.ov-on .app-foot { padding: 12px 0; font-size: 12.5px; }
   body.ov-on .app-foot { padding: 8px 0; }
   .ov { padding: 12px 22px 14px; }
   .ov-a { padding: 18px 32px; gap: 12px; } .ov-b { padding: 16px 24px; }
-  .ov-a h1 { font-size: 2.5rem; } .ov-lead { font-size: 14.5px; } .ov-tl { padding-top: 14px; gap: 9px; }
+  .ov-a h1 { font-size: 3.3rem; } .ov-lead { font-size: 14.5px; } .ov-tl { padding-top: 14px; gap: 9px; }
   .ov-prog .step-meta { margin-bottom: 8px; }
   .ov-form [data-step] { gap: 10px; }
   .ov-form .f-actions { margin-top: 10px; padding-top: 10px; }
   .ov-form textarea { min-height: 66px; } .ov-form .f-field .hint { margin-bottom: 5px; }
   .opts.two { grid-template-columns: repeat(3, 1fr); } .opts.two .opt { padding: 9px 10px; gap: 8px; } .opts.two .opt small { font-size: 12px; }
   .bk-top { grid-template-columns: minmax(0, 138px) minmax(0, 1fr); gap: 24px; }
-  .bk-copy .eyebrow { display: none; } .bk-copy h1 { margin-top: 10px; font-size: 2.2rem; }
+  .bk-copy h1 { margin-top: 10px; font-size: 2.8rem; }
   .bk-sub { margin: 6px 0 8px; font-size: .95rem; }
   .bk-facts { padding-top: 12px; gap: 5px; font-size: 13px; }
 }

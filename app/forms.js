@@ -12,7 +12,7 @@
   const inp = (n, type = "text", attrs = "") => `<input id="f-${n}" name="${n}" type="${type}" ${attrs}>`;
   const area = (n, attrs = "") => `<textarea id="f-${n}" name="${n}" ${attrs}></textarea>`;
   const opts = (n, type, list, cls = "") => `<div class="opts ${cls}" role="${type === "radio" ? "radiogroup" : "group"}" aria-labelledby="l-${n}">${list.map(o => { const [v, l, s] = Array.isArray(o) ? o : [o, o]; return `<label class="opt${type === "checkbox" ? " check" : ""}"><input type="${type}" name="${n}" value="${esc(v)}"><span class="box"></span><span><b>${l}</b>${s ? `<small>${s}</small>` : ""}</span></label>`; }).join("")}</div>`;
-  const head = (eyebrow, h1, p) => `<div class="page-head"><p class="eyebrow">${eyebrow}</p><h1>${h1}</h1>${p ? `<p>${p}</p>` : ""}</div>`;
+  const head = (eyebrow, h1, p, cls) => `<div class="page-head">${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}<h1${cls ? ` class="${cls}"` : ""}>${h1}</h1>${p ? `<p>${p}</p>` : ""}</div>`;
   const done = (icon, h, p) => `<div class="done-hero"><div class="tick" aria-hidden="true">${icon}</div><h1 tabindex="-1" id="done-h">${h}</h1><p>${p}</p></div>`;
   const showDone = html => { document.body.classList.remove("ov-on"); app.innerHTML = `<div class="wrap"><div class="narrow">${html}</div></div>`; scrollTo(0, 0); document.getElementById("done-h")?.focus(); };
   const fail = (f, e) => { const n = f.querySelector(".form-err"); n.hidden = false; n.textContent = e.message; n.scrollIntoView({ block: "center", behavior: "smooth" }); };
@@ -126,9 +126,8 @@
     ovShell(`<div class="bk-top">
         <div class="bk-art"><img src="${ROOT}assets/buku/sampul.jpg" width="324" height="506" alt="Sampul buku Rumah di Rantau: sebuah keluarga duduk bersama di sofa, memandang jendela yang memperlihatkan Indonesia dan Inggris"></div>
         <div class="bk-copy">
-          <span class="chip">IBUK × SAGA</span>
-          <p class="eyebrow">Pre-order buku</p>
-          <h1 id="bk-h">Rumah di <span class="script">Rantau</span></h1>
+          <span class="chip">Pre-order · IBUK × SAGA</span>
+          <h1 id="bk-h" class="ph"><span class="ph-s">Rumah di</span> <span class="ph-b">Rantau</span></h1>
           <p class="bk-sub">${esc(bk.subtitle)}</p>
           <p class="price">${rupiah(bk.price_idr)} <small>per eksemplar, belum termasuk ongkos kirim</small></p>
         </div>
@@ -220,8 +219,8 @@
   async function relawan() {
     const [prof, user] = await Promise.all([profile().catch(() => null), session()]);
     const steps = [["divisi", "Lanjut"], ["ibu", "Lanjut"], ["uk", "Daftar jadi relawan"]];
-    ovShell(`<p class="eyebrow">Relawan 2026/2027</p>
-      <h1>Halo, <span class="script">Ibuk!</span> 👋</h1>
+    ovShell(`<span class="chip">Relawan 2026/2027</span>
+      <h1 class="ph ph-e"><span class="ph-s">Halo,</span> <span class="ph-b">Ibuk!</span> <span class="ph-em">👋</span></h1>
       <p class="ov-lead">Sebagai relawan, Ibu ikut menjalankan kegiatan dan mengembangkan komunitas IBUK. <span class="ov-more">Peran dan tingkat keterlibatan bisa disesuaikan dengan waktu, minat, dan kenyamanan Ibu.</span></p>
       <ol class="ov-tl" aria-label="Setelah mendaftar"><li><b>Isi formulir</b><small>Tiga langkah singkat, sekitar dua menit</small></li><li><b>Tim IBUK menghubungi</b><small>lewat WhatsApp</small></li><li><b>Sesi perkenalan</b><small>dan pembahasan tiap divisi</small></li></ol>`,
       ovForm(steps, "Tim IBUK menghubungi lewat WhatsApp", `
@@ -318,7 +317,7 @@
       ["a", "Identitas & domisili"], ["b", "Keluarga"], ["c", "Pendidikan, aktivitas & minat"], ["e", "Peran dalam komunitas"], ["f", "Persetujuan"],
     ];
     app.innerHTML = `<div class="wrap"><div class="narrow">
-      ${head("Gabung komunitas", `Selamat datang di <span class="script">IBUK</span> ✨`, "Ruang aman dan suportif bagi ibu-ibu Indonesia di Inggris. Sebagai langkah awal untuk saling mengenal, isi formulir ini sesuai kenyamanan Ibu. Hanya perlu sekitar 5 menit.")}
+      ${head("", `<span class="ph-s">Selamat datang di</span> <span class="ph-b">IBUK</span> <span class="ph-em">✨</span>`, "Ruang aman dan suportif bagi ibu-ibu Indonesia di Inggris. Sebagai langkah awal untuk saling mengenal, isi formulir ini sesuai kenyamanan Ibu. Hanya perlu sekitar 5 menit.", "ph ph-d")}
       <div class="steps-bar" aria-hidden="true">${steps.map(() => "<i></i>").join("")}</div>
       <div class="step-meta"><span id="step-n"></span><span>Tersimpan otomatis di perangkat ini</span></div>
       <form class="card f" novalidate>

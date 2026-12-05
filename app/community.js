@@ -23,7 +23,7 @@
     let filter = q.get("topik") || "semua";
     app.innerHTML = `<div class="wrap mag-page">
       <header class="mag-head">
-        <div><p class="eyebrow">Cerita IBUK</p><h1>Setiap ibu punya <span class="script">cerita.</span></h1>
+        <div><h1 class="ph ph-a"><span class="ph-s">Setiap ibu punya</span> <span class="ph-b">cerita.</span></h1>
           <p class="mag-lead">Cerita pendek dari ibu-ibu Indonesia di Inggris: tentang merantau, mengasuh, belajar, dan bertumbuh.</p></div>
         <button type="button" class="btn gold" id="write" aria-expanded="false" aria-controls="composer">${PEN} Tulis cerita</button>
       </header>
