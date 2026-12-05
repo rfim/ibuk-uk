@@ -200,7 +200,7 @@ const IBUK = (() => {
   function shell(page, opt = {}) {
     const root = document.documentElement;
     document.body.classList.add(page === "home" ? "home" : "app");
-    const brand = cls => `<a href="${ROOT}" class="brand${cls}" aria-label="IBUK, ke beranda"><span class="brand-mark"><img src="${ROOT}assets/mark.png" alt=""></span><span class="brand-word" aria-hidden="true"><i>I</i><i>B</i><i>U</i><i>K</i></span></a>`;
+    const brand = cls => `<a href="${ROOT}" class="brand${cls}" aria-label="Ibu Berdaya UK (IBUK), ke beranda"><span class="brand-mark"><img src="${ROOT}assets/mark.png" alt=""></span><span class="brand-word" aria-hidden="true"><i>I</i><span class="bw-r" style="--w:1.4em">bu</span><span class="bw-g"></span><i>B</i><span class="bw-r" style="--w:3.6em">erdaya</span><span class="bw-g"></span><i>U</i><i>K</i></span></a>`;
     const cur = c => c.p && c.p === page && !c.h.includes("#") ? ' aria-current="page"' : "";
     /* a small poster in the style of IBUK's Instagram posts: green ground, a white word over a gold one,
        and one object (tilted photo frames, the book, the logo ...). Decorative: the label sits under it. */
@@ -242,11 +242,11 @@ const IBUK = (() => {
     const menu = top.querySelector(".menu-btn");
     menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(top.classList.toggle("open"))));
     bindNav(top);
-    // phones have no hover: on the home page the mark shows its word once, then tucks it away
+    // phones have no hover: on the home page the mark shows its word once, unfolds it into the full name, then tucks it away
     const bm = top.querySelector(".brand-m");
     if (bm && page === "home" && matchMedia("(hover: none)").matches) {
       bm.classList.add("logo-play");
-      setTimeout(() => bm.classList.remove("logo-play"), 4200);
+      setTimeout(() => bm.classList.remove("logo-play"), 5600);
     }
     const foot = document.createElement("footer");
     foot.className = "app-foot";

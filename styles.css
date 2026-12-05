@@ -135,27 +135,45 @@ html[data-mode="dark"] .mode-btn .i-moon { display: none; }
 .wm-w { font: 900 1.1rem/1 "Fraunces", var(--display); letter-spacing: -.01em; color: var(--cream); }
 html[lang="en"] .wm-s { order: 2; }
 /* the mark shows the emblem alone; on hover (or keyboard focus) a tab drops out under it with the word IBUK,
-   after the BIJA header. Nothing else in the pill moves. Phones play it once on the home page (.logo-play). */
+   after the BIJA header, and a beat later the acronym unfolds into the full name: the four letters slide apart and
+   the missing ones grow in between, on a plate that widens only below the pill so no link is covered.
+   Phones play it once on the home page (.logo-play). */
 .nav-pill .brand, .brand-m { position: relative; padding: 0 16px; gap: 0; isolation: isolate; }
 .nav-pill .brand-mark, .brand-m .brand-mark { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; transition: transform .55s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease; }
 .nav-pill .brand-mark img, .brand-m .brand-mark img { width: 80%; height: 80%; object-fit: contain; }
 .nav-pill .brand::after, .brand-m::after { content: ""; position: absolute; z-index: 0; left: 50%; top: 50%; width: 44px; height: 49px; margin-left: -22px; border-radius: 0 0 22px 22px; background: #fff; box-shadow: 0 0 0 2px rgba(251,243,223,.35), 0 12px 18px -10px rgba(0,0,0,.55); opacity: 0; transform: scaleY(.3); transform-origin: top center; transition: transform .55s cubic-bezier(.22, 1, .36, 1), opacity .25s ease; }
-.nav-pill .brand-word, .brand-m .brand-word { position: absolute; z-index: 1; left: 50%; top: calc(50% + 24px); display: flex; transform: translateX(-50%); font: 400 13.5px/1 var(--display); letter-spacing: .04em; color: #205035; pointer-events: none; }
+.nav-pill .brand-word, .brand-m .brand-word { position: absolute; z-index: 1; left: 50%; top: calc(50% + 22px); display: flex; align-items: center; height: 27px; padding: 0 3px; transform: translateX(-50%); font: 400 13.5px/27px var(--display); letter-spacing: .04em; white-space: nowrap; color: #205035; pointer-events: none; transition: padding .6s cubic-bezier(.22, 1, .36, 1); }
+.brand-word::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 14px; background: #fff; box-shadow: 0 0 0 2px rgba(251,243,223,.35), 0 12px 18px -10px rgba(0,0,0,.55); opacity: 0; transition: opacity .2s ease; }
 .brand-word i { font-style: normal; opacity: 0; transform: translateY(-7px); transition: opacity .25s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
+.bw-r { overflow: hidden; max-width: 0; opacity: 0; transition: max-width .6s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; }
+.brand-m::after { height: 53px; } .brand-m .brand-word { top: calc(50% + 26px); }   /* phones: the plate clears the mode and language pill beside the mark */
+.bw-g { width: 0; transition: width .6s cubic-bezier(.22, 1, .36, 1); }
 .nav-pill .brand:is(:hover, :focus-visible)::after { opacity: 1; transform: none; }
 .nav-pill .brand:is(:hover, :focus-visible) .brand-mark { transform: translateY(-1px) scale(.95); box-shadow: 0 0 0 2px rgba(251,243,223,.35); }
 .nav-pill .brand:is(:hover, :focus-visible) .brand-word i { opacity: 1; transform: none; }
-.nav-pill .brand:is(:hover, :focus-visible) .brand-word i:nth-child(1) { transition-delay: .1s; }
-.nav-pill .brand:is(:hover, :focus-visible) .brand-word i:nth-child(2) { transition-delay: .15s; }
-.nav-pill .brand:is(:hover, :focus-visible) .brand-word i:nth-child(3) { transition-delay: .2s; }
-.nav-pill .brand:is(:hover, :focus-visible) .brand-word i:nth-child(4) { transition-delay: .25s; }
-.brand-m.logo-play::after { animation: logo-tab 2.8s cubic-bezier(.22, 1, .36, 1) .5s both; }
-.brand-m.logo-play .brand-word i { animation: logo-word 2.8s cubic-bezier(.22, 1, .36, 1) .5s both; }
-.brand-m.logo-play .brand-word i:nth-child(2) { animation-delay: .55s; }
-.brand-m.logo-play .brand-word i:nth-child(3) { animation-delay: .6s; }
-.brand-m.logo-play .brand-word i:nth-child(4) { animation-delay: .65s; }
-@keyframes logo-tab { 0% { opacity: 0; transform: scaleY(.3); } 16%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scaleY(.3); } }
-@keyframes logo-word { 0%, 6% { opacity: 0; transform: translateY(-7px); } 22%, 76% { opacity: 1; transform: none; } 88%, 100% { opacity: 0; transform: translateY(-7px); } }
+.nav-pill .brand:is(:hover, :focus-visible) .brand-word i:nth-of-type(1) { transition-delay: .1s; }
+.nav-pill .brand:is(:hover, :focus-visible) .brand-word i:nth-of-type(2) { transition-delay: .15s; }
+.nav-pill .brand:is(:hover, :focus-visible) .brand-word i:nth-of-type(3) { transition-delay: .2s; }
+.nav-pill .brand:is(:hover, :focus-visible) .brand-word i:nth-of-type(4) { transition-delay: .25s; }
+.nav-pill .brand:is(:hover, :focus-visible) .brand-word { padding: 0 14px; transition-delay: .75s; }
+.nav-pill .brand:is(:hover, :focus-visible) .brand-word::before { opacity: 1; transition-delay: .7s; }
+.nav-pill .brand:is(:hover, :focus-visible) .bw-r { max-width: var(--w, 4em); opacity: 1; transition-delay: .75s, .85s; }
+.nav-pill .brand:is(:hover, :focus-visible) .bw-g { width: .32em; transition-delay: .75s; }
+.brand-m.logo-play::after { animation: logo-tab 4.6s cubic-bezier(.22, 1, .36, 1) .5s both; }
+.brand-m.logo-play .brand-word { animation: logo-pad 4.6s cubic-bezier(.22, 1, .36, 1) .5s both; }
+.brand-m.logo-play .brand-word::before { animation: logo-plate 4.6s ease .5s both; }
+.brand-m.logo-play .brand-word i { animation: logo-word 4.6s cubic-bezier(.22, 1, .36, 1) .5s both; }
+.brand-m.logo-play .brand-word i:nth-of-type(2) { animation-delay: .55s; }
+.brand-m.logo-play .brand-word i:nth-of-type(3) { animation-delay: .6s; }
+.brand-m.logo-play .brand-word i:nth-of-type(4) { animation-delay: .65s; }
+.brand-m.logo-play .bw-r { animation: logo-rest 4.6s cubic-bezier(.22, 1, .36, 1) .5s both; }
+.brand-m.logo-play .bw-g { animation: logo-gap 4.6s cubic-bezier(.22, 1, .36, 1) .5s both; }
+@keyframes logo-tab { 0% { opacity: 0; transform: scaleY(.3); } 10%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scaleY(.3); } }
+@keyframes logo-word { 0%, 4% { opacity: 0; transform: translateY(-7px); } 13%, 84% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: translateY(-7px); } }
+@keyframes logo-pad { 0%, 24% { padding: 0 3px; } 38%, 92% { padding: 0 14px; } 100% { padding: 0 3px; } }
+@keyframes logo-plate { 0%, 22% { opacity: 0; } 27%, 84% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes logo-rest { 0%, 24% { max-width: 0; opacity: 0; } 38%, 84% { max-width: var(--w, 4em); opacity: 1; } 92% { max-width: var(--w, 4em); opacity: 0; } 100% { max-width: 0; opacity: 0; } }
+@keyframes logo-gap { 0%, 24% { width: 0; } 38%, 92% { width: .32em; } 100% { width: 0; } }
 /* menu cards under Cerita IBUK, Tentang and Tim (after the Tenang AI header). The label is still a link
    to the main page; hover, keyboard focus or the small arrow opens one wide card under the pill:
    a heading on the left, picture cards, and a foot row of smaller links. */
