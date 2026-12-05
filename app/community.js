@@ -1,4 +1,4 @@
-/* Cerita IBUK (microblog), halaman anggota, and admin. */
+/* Cerita IBUK (microblog) and halaman anggota. The backoffice lives in admin.js. */
 (() => {
   const { esc, api, session, profile, roles, toast, avatar, ago, fmtDate, rupiah, ROOT } = IBUK;
   const page = document.body.dataset.page;
@@ -155,7 +155,7 @@
     app.innerHTML = `<div class="wrap"><div class="mid">
       <div class="hero-card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
         <div style="flex:1;min-width:200px"><span class="chip">${prof ? ST[prof.member_status][1] : "Belum mendaftar"}</span><h2 style="margin-bottom:4px">Halo, ${esc((prof?.name || user.name || "Ibu").split(" ")[0])}</h2><span style="opacity:.8;font-size:14px">${esc(user.email)}${prof?.uk_city ? " · " + esc(prof.uk_city) : ""}</span></div>
-        ${rl.length ? `<a class="btn gold sm" href="${ROOT}admin/">Buka admin</a>` : ""}<button class="btn sm ghost" id="out" style="color:var(--cream);border-color:rgba(251,243,223,.4)">Keluar</button>
+        ${rl.length ? `<a class="btn gold sm" href="${ROOT}admin/">Buka ruang kerja</a>` : ""}<button class="btn sm ghost" id="out" style="color:var(--cream);border-color:rgba(251,243,223,.4)">Keluar</button>
       </div>
       ${!prof ? `<div class="card"><h2>Lengkapi pendaftaran anggota</h2><p class="muted">Isi formulir singkat untuk bergabung dengan komunitas dan grup WhatsApp IBUK.</p><a class="btn gold" href="${ROOT}gabung/">Mulai (5 menit)</a></div>` : ""}
       <div class="grid2" style="align-items:start;margin-top:16px">
@@ -174,80 +174,5 @@
     app.querySelector("#out").addEventListener("click", async () => { await IBUK.signOut(); location.href = ROOT; });
   }
 
-  /* ============================ ADMIN ============================ */
-  async function admin() {
-    const user = await session();
-    if (!user) return location.replace(ROOT + "masuk/?next=admin");
-    const rl = await roles(), has = r => rl.includes("super_admin") || rl.includes(r);
-    if (!rl.length) { app.innerHTML = `<div class="wrap"><div class="narrow">${head("Admin", "Belum ada akses admin", "Halaman ini untuk tim relawan IBUK. Minta Core team menambahkan peran ke akun " + esc(user.email) + ".")}<a class="btn ghost" href="${ROOT}anggota/">Ke halaman anggota</a></div></div>`; return; }
-    const TABS = [["anggota", "Anggota", "membership"], ["cerita", "Cerita", "stories"], ["rsvp", "RSVP", "events"], ["relawan", "Relawan", "membership"], ["buku", "Pesanan buku", "content"], ["tautan", "Tautan grup WA", "membership"]].filter(t => has(t[2]));
-    let tab = TABS[0][0];
-    app.innerHTML = `<div class="wrap">${head("Admin IBUK", "Ruang kerja relawan", "Peran Anda: " + rl.map(esc).join(", "))}
-      <div class="tabs2" role="tablist">${TABS.map(([k, l]) => `<button type="button" class="tchip" role="tab" data-k="${k}">${l}</button>`).join("")}</div><div id="pane"></div></div>`;
-    const pane = app.querySelector("#pane");
-    const sel = (cur, map, attr) => `<select ${attr}>${Object.entries(map).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${Array.isArray(v) ? v[1] : v}</option>`).join("")}</select>`;
-    const tbl = (heads, rows) => rows.length ? `<div class="card tbl-wrap"><table class="tbl"><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>` : `<div class="empty">Belum ada data.</div>`;
-    const wa = (num, msg) => `https://wa.me/${String(num).replace(/\D/g, "")}?text=${enc(msg)}`;
-    const V = {
-      async anggota() {
-        const ps = await api("/profiles?select=*&order=created_at.desc&limit=500");
-        const n = s => ps.filter(p => p.member_status === s).length;
-        return `<div class="kpis"><div class="kpi"><b>${ps.length}</b><span>Pendaftar</span></div><div class="kpi"><b>${n("pending")}</b><span>Menunggu verifikasi</span></div><div class="kpi"><b>${n("verified")}</b><span>Terverifikasi</span></div></div>` +
-          tbl(["Nama", "Kota", "Status di UK", "Peran", "Daftar", "Keanggotaan", ""], ps.map(p => `<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.email || "")}<br>${esc(p.whatsapp || "")}</span></td><td>${esc(p.uk_city || "–")}${p.london_area ? `<br><span class="muted">${esc(p.london_area.split(":")[0])}</span>` : ""}</td><td>${esc(p.study_status)}</td><td>${p.community_roles.map(esc).join(", ")}${p.core_team_interest ? '<br><span class="chip gold">minat core team</span>' : ""}</td><td>${ago(p.created_at)}</td><td>${sel(p.member_status, ST, `data-t="profiles" data-col="member_status" data-key="user_id" data-id="${esc(p.user_id)}"`)}</td><td>${p.whatsapp ? `<a class="btn sm ghost" target="_blank" rel="noopener" href="${wa(p.whatsapp, `Halo ${p.name.split(" ")[0]}, selamat bergabung di komunitas IBUK! 🤍 Pendaftaran Ibu sudah kami verifikasi. Tautan grup WhatsApp ada di ${ROOT}anggota/`)}">WhatsApp</a>` : ""}</td></tr>`));
-      },
-      async cerita() {
-        const ss = await api("/stories_feed?select=*&source=eq.member&order=created_at.desc&limit=200");
-        return tbl(["Penulis", "Cerita", "Dikirim", "Status"], ss.map(s => `<tr><td><b>${esc(s.author_name)}</b><br><span class="muted">${esc(s.author_city || "")}</span></td><td style="max-width:520px">${s.title ? `<b>${esc(s.title)}</b><br>` : ""}${esc(s.body)}</td><td>${ago(s.created_at)}</td><td>${sel(s.status, { pending: "Ditinjau", published: "Terbit", hidden: "Disembunyikan" }, `data-t="stories" data-col="status" data-key="id" data-id="${s.id}"`)}</td></tr>`));
-      },
-      async rsvp() {
-        const rs = await api("/rsvps?select=*,events(title)&order=created_at.desc&limit=1000");
-        const ip = rs.filter(r => r.attendance === "in_person");
-        return `<div class="kpis"><div class="kpi"><b>${ip.reduce((a, r) => a + r.party_size, 0)}</b><span>Orang hadir langsung</span></div><div class="kpi"><b>${ip.length}</b><span>Keluarga hadir langsung</span></div><div class="kpi"><b>${rs.filter(r => r.attendance === "online").length}</b><span>Hadir online</span></div><div class="kpi"><b>${rs.filter(r => r.attendance === "not_attending").length}</b><span>Belum bisa hadir</span></div></div>` +
-          tbl(["Nama", "Acara", "Kehadiran", "Jumlah", "Potluck", "Dikirim"], rs.map(r => `<tr><td><b>${esc(r.full_name)}</b></td><td>${esc(r.events.title)}</td><td>${ATT[r.attendance]}</td><td>${r.attendance === "in_person" ? r.party_size : "–"}</td><td>${esc(r.potluck || "–")}</td><td>${ago(r.created_at)}</td></tr>`));
-      },
-      async relawan() {
-        const vs = await api("/volunteer_applications?select=*&order=created_at.desc&limit=500");
-        return tbl(["Nama", "Kota", "Kegiatan", "Divisi pilihan", "Dikirim", "Status", ""], vs.map(v => `<tr><td><b>${esc(v.full_name)}</b>${v.nickname ? ` (${esc(v.nickname)})` : ""}<br><span class="muted">${esc(v.whatsapp)}</span></td><td>${esc(v.uk_city)}${v.arrival_year ? `<br><span class="muted">sejak ${v.arrival_year}</span>` : ""}</td><td>${v.activities.map(esc).join(", ")}</td><td>${v.divisions.map(d => `<span class="chip green">${esc(d)}</span>`).join(" ")}</td><td>${ago(v.created_at)}</td><td>${sel(v.status, VOL, `data-t="volunteer_applications" data-col="status" data-key="id" data-id="${v.id}"`)}</td><td><a class="btn sm ghost" target="_blank" rel="noopener" href="${wa(v.whatsapp, `Halo ${v.nickname || v.full_name.split(" ")[0]}, terima kasih sudah mendaftar jadi relawan IBUK! 🤍`)}">WhatsApp</a></td></tr>`));
-      },
-      async buku() {
-        const os = await api("/book_orders?select=*&order=created_at.desc&limit=1000");
-        const live = os.filter(o => o.status !== "cancelled");
-        return `<div class="kpis"><div class="kpi"><b>${live.length}</b><span>Pesanan</span></div><div class="kpi"><b>${live.reduce((a, o) => a + o.qty, 0)}</b><span>Eksemplar</span></div><div class="kpi"><b>${os.filter(o => o.status === "new").length}</b><span>Perlu dihitung ongkir</span></div></div>` +
-          tbl(["Ref", "Pemesan", "Jml", "Penerima & alamat", "Via penulis", "Ongkir (Rp)", "Status"], os.map(o => `<tr><td><b>${esc(o.ref)}</b><br><span class="muted">${ago(o.created_at)}</span></td><td>${esc(o.buyer_name)}<br><span class="muted">${esc(o.buyer_whatsapp)}<br>${esc(o.buyer_email)}</span></td><td>${o.qty}<br><span class="muted">${rupiah(o.qty * o.unit_price_idr)}</span></td><td style="max-width:260px">${esc(o.recipient_name)} · ${esc(o.recipient_whatsapp)}<br><span class="muted">${esc(o.address)}</span></td><td>${esc(o.via_author || "–")}</td><td><input type="number" min="0" step="1000" value="${o.shipping_idr ?? ""}" style="width:100px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)" data-t="book_orders" data-col="shipping_idr" data-key="id" data-id="${o.id}" aria-label="Ongkos kirim ${esc(o.ref)}"></td><td>${sel(o.status, ORD, `data-t="book_orders" data-col="status" data-key="id" data-id="${o.id}"`)}</td></tr>`));
-      },
-      async tautan() {
-        const ls = await api("/member_links?select=*&order=sort");
-        return `<div class="card"><h2>Tautan grup WhatsApp</h2><p class="muted small">Hanya anggota terverifikasi yang bisa melihat tautan ini di halaman anggota.</p>
-          <div class="list">${ls.map(l => `<div class="list-row"><div class="grow"><b>${esc(l.label)}</b><small>${esc(l.url)}</small></div><button class="btn sm danger" data-del="${esc(l.key)}">Hapus</button></div>`).join("") || `<p class="muted small">Belum ada tautan.</p>`}</div>
-          <form id="addlink" class="f" style="margin-top:16px"><div class="grid2"><input type="text" name="label" placeholder="Nama grup, mis. Grup IBUK UK" required aria-label="Nama grup"><input type="text" name="url" placeholder="https://chat.whatsapp.com/…" required aria-label="Tautan grup"></div><div><button class="btn sm" type="submit">Tambah tautan</button></div></form></div>`;
-      },
-    };
-    async function show(k) {
-      tab = k;
-      app.querySelectorAll(".tabs2 .tchip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
-      pane.innerHTML = `<div class="skel"></div>`;
-      try { pane.innerHTML = await V[k](); } catch (e) { pane.innerHTML = `<p class="note bad">${esc(e.message)}</p>`; }
-    }
-    app.querySelector(".tabs2").addEventListener("click", e => { const b = e.target.closest(".tchip"); if (b) show(b.dataset.k); });
-    pane.addEventListener("change", async e => {
-      const el = e.target.closest("[data-t]"); if (!el) return;
-      const v = el.type === "number" ? (el.value === "" ? null : +el.value) : el.value;
-      try { await api(`/${el.dataset.t}?${el.dataset.key}=eq.${enc(el.dataset.id)}`, { method: "PATCH", body: { [el.dataset.col]: v } }); toast("Tersimpan"); }
-      catch (err) { toast(err.message); show(tab); }
-    });
-    pane.addEventListener("click", async e => {
-      const d = e.target.closest("[data-del]"); if (!d) return;
-      if (!confirm("Hapus tautan ini?")) return;
-      try { await api("/member_links?key=eq." + enc(d.dataset.del), { method: "DELETE" }); show("tautan"); } catch (err) { toast(err.message); }
-    });
-    pane.addEventListener("submit", async e => {
-      if (e.target.id !== "addlink") return; e.preventDefault();
-      const f = e.target, url = f.elements.url.value.trim();
-      if (!/^https:\/\//.test(url)) return toast("Tautan harus diawali https://");
-      try { await api("/member_links", { method: "POST", body: { key: "wa-" + Date.now(), label: f.elements.label.value.trim(), url, sort: Date.now() % 100000 } }); show("tautan"); } catch (err) { toast(err.message); }
-    });
-    show(tab);
-  }
-
-  ({ cerita, anggota, admin })[page]().catch(e => { app.innerHTML = `<div class="wrap"><div class="narrow"><p class="note bad">Halaman gagal dimuat: ${esc(e.message)}. <button class="linkbtn" onclick="location.reload()">Coba lagi</button></p></div></div>`; });
+  ({ cerita, anggota })[page]().catch(e => { app.innerHTML = `<div class="wrap"><div class="narrow"><p class="note bad">Halaman gagal dimuat: ${esc(e.message)}. <button class="linkbtn" onclick="location.reload()">Coba lagi</button></p></div></div>`; });
 })();
