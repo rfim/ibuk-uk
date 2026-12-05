@@ -44,7 +44,9 @@ const EN = {
   "skip": "Skip to content",
   "bar.text": "Year-End Family Gathering · 20 December 2026, London & Zoom.",
   "bar.link": "RSVP now",
-  "nav.about": "About", "nav.programs": "Programmes", "nav.events": "Events", "nav.team": "Team", "nav.join": "Join", "wm.s": "Stories", "nav.stories": "Stories", "nav.login": "Sign in",
+  "nav.about": "About", "nav.programs": "Programmes", "nav.events": "Events", "nav.team": "Team", "nav.join": "Join", "wm.s": "Stories", "sm.c1": "Read the stories", "sm.c2": "Write your story", "sm.c3": "Stories from the book", "sm.c4": "The book: Rumah di Rantau", "sm.c5": "Mom Cast podcast",
+  "sm.a1": "What is IBUK?", "sm.a2": "Vision & mission", "sm.a3": "The story behind the logo", "sm.a4": "Programmes", "sm.a5": "Questions & answers",
+  "sm.t0": "All volunteers", "sm.t1": "Core team", "sm.t8": "Become a volunteer", "nav.stories": "Stories", "nav.login": "Sign in",
   "hero.eyebrow": "Indonesian mothers' community in the UK",
   "hero.h1a": "Connect, learn,", "hero.h1b": "and", "hero.h1c": "grow together.",
   "hero.lead": "IBUK is a home for Indonesian mothers across the United Kingdom. A place to share stories, lift each other up and learn something new: far from home, but never alone.",
@@ -214,6 +216,7 @@ menuBtn.addEventListener("click", () => {
   menuBtn.setAttribute("aria-expanded", String(open));
 });
 document.querySelectorAll(".nav-pill a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }));
+if (typeof IBUK !== "undefined" && IBUK.bindNav) IBUK.bindNav(nav);   /* sub menus: arrow buttons, Escape, click-away */
 
 
 const sijTab = document.querySelector(".sij-tab");
@@ -282,8 +285,20 @@ if (castBtn) {
   });
   document.querySelectorAll("[data-cast-open]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); openCast(true); }));
   if (location.hash === "#momcast") openCast(false);
+  addEventListener("hashchange", () => { if (location.hash === "#momcast") openCast(false); });
 }
 
 let saved = "id";
 try { saved = localStorage.getItem("ibuk-lang") || "id"; } catch (e) {}
 setLang(saved);
+
+/* #team-core, #team-talks ... (from the Tim sub menu, also from other pages) open that team's tab */
+function teamFromHash() {
+  const m = location.hash.match(/^#team-([a-z]+)$/);
+  if (!m || !TAB_KEYS.includes(m[1])) return;
+  activeTeam = m[1];
+  renderTeam();
+  document.getElementById("team").scrollIntoView();
+}
+addEventListener("hashchange", teamFromHash);
+teamFromHash();

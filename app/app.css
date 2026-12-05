@@ -7,7 +7,11 @@ body.app .nav { position: sticky; background: var(--hdr); }
 body.app .nav::after { display: none; }
 body.app .util-pill, body.app .nav-pill { background: rgba(251,243,223,.06); box-shadow: none; }
 .nav-pill a.nl[aria-current="page"], .nav-login[aria-current="page"] { background: var(--gold); color: #1d2a21; font-weight: 600; }
-.nav-pill a.nl-wm[aria-current="page"] .wm-s, .nav-pill a.nl-wm[aria-current="page"] .wm-w { color: #1d2a21; }
+/* a parent with a sub menu lights up as a whole, arrow included, for its own page and its sub pages */
+.nav-pill .nd.on, .nav-pill .nd.on:hover, .nav-pill .nd.on:focus-within { background: var(--gold); }
+.nav-pill .nd.on > a.nl, .nav-pill .nd.on > a.nl[aria-current="page"] { background: none; color: #1d2a21; font-weight: 600; }
+.nav-pill .nd.on .wm-s, .nav-pill .nd.on .wm-w, .nav-pill .nd.on .nd-t { color: #1d2a21; }
+@media (max-width: 860px) { .nav-pill .nd.on .nd-t { background: rgba(29,42,33,.12); } .nav-pill .nd.on .sub { margin-top: 0; padding-bottom: 6px; border-left-color: rgba(29,42,33,.25); } .nav-pill .nd.on .sub a { color: #1d2a21; } .nav-pill .nd.on .sub a[aria-current="page"] { color: #1d2a21; text-decoration: underline; } }
 @media (max-width: 860px) { body.app .nav-pill { background: rgba(18,52,31,.98); box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); } }
 
 .app-main { flex: 1; padding: 34px 0 80px; }

@@ -121,12 +121,48 @@ const IBUK = (() => {
   }
   /* Same header as the home page (styles.css .nav): pill nav with the logo in the middle,
      Masuk + Gabung on the right while signed out, and the menu button on small screens. */
-  const NAV_L = [["rsvp", "Acara"]], NAV_R = [["buku", "Buku"], ["relawan", "Relawan"]];
+  /* The three sub menus. Each row: [href from the site root, label, page key it belongs to, modifier].
+     "-" is a divider. `pages` lists the inner pages that light the parent up. */
+  const MENU = {
+    cerita: { label: "Cerita IBUK", href: "cerita/", pages: ["cerita", "buku"], sub: [["cerita/", "Baca cerita", "cerita"], ["cerita/#composer", "Tulis cerita"], ["cerita/?topik=buku", "Cerita dari buku"], "-", ["buku/", "Buku Rumah di Rantau", "buku"], ["#momcast", "Podcast Mom Cast"]] },
+    tentang: { label: "Tentang", href: "#about", pages: ["identitas"], sub: [["#about", "Apa itu IBUK?"], ["#visi", "Visi & misi"], ["identitas/", "Cerita di balik logo", "identitas"], ["#programs", "Program"], ["#faq", "Tanya jawab"]] },
+    tim: { label: "Tim", href: "#team", pages: ["relawan"], two: true, sub: [["#team", "Semua relawan", "", "full"], ["#team-core", "Tim inti"], ["#team-membership", "Membership & Outreach"], ["#team-creative", "Creative"], ["#team-cast", "Cast"], ["#team-guides", "Guides"], ["#team-talks", "Talks"], ["#team-meetup", "Meet-up"], "-", ["relawan/", "Jadi relawan", "relawan", "full"]] },
+  };
+  const CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* Sub menus: hover and keyboard focus open them through CSS; this adds the arrow button (the only way in
+     on touch screens and in the phone menu), Escape, click-away, and closing after a choice. */
+  function bindNav(top) {
+    const nds = [...top.querySelectorAll(".nd")], menu = top.querySelector(".menu-btn");
+    const shut = keep => nds.forEach(n => { if (n !== keep) { n.classList.remove("open"); n.querySelector(".nd-t").setAttribute("aria-expanded", "false"); } });
+    nds.forEach(n => {
+      const t = n.querySelector(".nd-t");
+      t.addEventListener("click", () => { const o = !n.classList.contains("open"); shut(n); n.classList.toggle("open", o); n.classList.toggle("shut", !o); t.setAttribute("aria-expanded", String(o)); });
+      n.addEventListener("mouseleave", () => n.classList.remove("shut"));
+      n.addEventListener("focusout", e => { if (!n.contains(e.relatedTarget)) n.classList.remove("shut"); });
+      n.querySelector(".sub").addEventListener("click", e => {
+        if (!e.target.closest("a")) return;
+        shut(); n.classList.add("shut");
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        top.classList.remove("open"); if (menu) menu.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("click", e => { if (!e.target.closest(".nd")) shut(); });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const n = document.activeElement && document.activeElement.closest ? document.activeElement.closest(".nd") : null;
+      shut(); if (n) { n.classList.add("shut"); n.querySelector(".nd-t").focus(); }
+    });
+  }
   function shell(page) {
     const root = document.documentElement;
     document.body.classList.add("app");
-    const nl = ([k, l], extra = "") => `<a class="nl${extra}" href="${ROOT}${k}/"${k === page ? ' aria-current="page"' : ""}>${l}</a>`;
     const brand = cls => `<a href="${ROOT}" class="brand${cls}" aria-label="IBUK, ke beranda"><span class="brand-mark"><img src="${ROOT}assets/logo.png" alt=""></span><span class="brand-word">IBUK</span></a>`;
+    const nd = k => {
+      const m = MENU[k], on = m.pages.includes(page);
+      const rows = m.sub.map(r => r === "-" ? "<hr>" : `<a href="${ROOT}${r[0]}"${r[3] ? ` class="${r[3]}"` : ""}${r[2] && r[2] === page ? ' aria-current="page"' : ""}>${esc(r[1])}</a>`).join("");
+      const label = k === "cerita" ? '<span class="wm-s">Cerita</span><span class="wm-w">IBUK</span>' : esc(m.label);
+      return `<div class="nd${on ? " on" : ""}"><a class="nl${k === "cerita" ? " nl-wm" : ""}" href="${ROOT}${m.href}"${page === k ? ' aria-current="page"' : ""}>${label}</a><button type="button" class="nd-t" aria-expanded="false" aria-controls="sub-${k}" aria-label="Submenu ${esc(m.label)}">${CHEV}</button><div class="sub${m.two ? " sub-2" : ""}" id="sub-${k}">${rows}</div></div>`;
+    };
     const top = document.createElement("header");
     top.className = "nav"; top.id = "nav";
     top.innerHTML = `<div class="wrap nav-inner">
@@ -135,7 +171,7 @@ const IBUK = (() => {
         <svg class="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
       </button></div>
       ${brand(" brand-m")}
-      <nav class="nav-pill" aria-label="Utama"><span class="np-l"><a class="nl nl-wm" href="${ROOT}cerita/"${page === "cerita" ? ' aria-current="page"' : ""}><span class="wm-s">Cerita</span><span class="wm-w">IBUK</span></a>${NAV_L.map(x => nl(x)).join("")}</span>${brand("")}<span class="np-r">${NAV_R.map(x => nl(x)).join("")}</span>${nl(["gabung", "Gabung"], " nl-m")}<a class="nl nl-m acct-link" href="${ROOT}masuk/"${page === "masuk" ? ' aria-current="page"' : ""}>Masuk</a></nav>
+      <nav class="nav-pill" aria-label="Utama"><span class="np-l">${nd("cerita")}${nd("tentang")}</span>${brand("")}<span class="np-r"><a class="nl" href="${ROOT}rsvp/"${page === "rsvp" ? ' aria-current="page"' : ""}>Acara</a>${nd("tim")}</span><a class="nl nl-m" href="${ROOT}gabung/"${page === "gabung" ? ' aria-current="page"' : ""}>Gabung</a><a class="nl nl-m acct-link" href="${ROOT}masuk/"${page === "masuk" ? ' aria-current="page"' : ""}>Masuk</a></nav>
       <div class="nav-r">
         <a href="${ROOT}masuk/" class="nav-login acct-link">Masuk</a>
         <a href="${ROOT}gabung/" class="pbtn pbtn-sm pbtn-gold join-btn"><span class="pbtn-t">Gabung</span><span class="pbtn-i"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -144,6 +180,7 @@ const IBUK = (() => {
     document.body.prepend(top);
     const menu = top.querySelector(".menu-btn");
     menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(top.classList.toggle("open"))));
+    bindNav(top);
     const foot = document.createElement("footer");
     foot.className = "app-foot";
     foot.innerHTML = `<div class="wrap"><span>© ${new Date().getFullYear()} IBUK · Ibu Berdaya di UK</span><span><a href="${ROOT}">Beranda</a> · <a href="${ROOT}privasi/">Privasi</a> · <a href="https://www.instagram.com/ibuberdaya.uk/" target="_blank" rel="noopener">Instagram</a></span></div>`;
@@ -182,5 +219,5 @@ const IBUK = (() => {
   }
   const waOk = v => /^\+?[\d\s()-]{8,20}$/.test(v);
 
-  return { AUTH, API, ROOT, esc, initials, rupiah, fmtDate, fmtTime, ago, avatar, session, signUp, signIn, signOut, google, api, rpc, profile, roles, shell, toast, val, checked, bad, focusFirstBad, busy, waOk };
+  return { AUTH, API, ROOT, esc, initials, rupiah, fmtDate, fmtTime, ago, avatar, session, signUp, signIn, signOut, google, api, rpc, profile, roles, shell, bindNav, toast, val, checked, bad, focusFirstBad, busy, waOk };
 })();

@@ -43,11 +43,45 @@
     <a href="#top" class="brand brand-m" aria-label="IBUK"><span class="brand-mark"><img src="assets/logo.png" alt=""></span><span class="brand-word">IBUK</span></a>
 
     <div class="nav-pill">
-      <span class="np-l"><a class="nl nl-wm" href="cerita/"><span class="wm-s" data-i18n="wm.s">Cerita</span><span class="wm-w">IBUK</span></a>
-      <a class="nl" href="#about" data-i18n="nav.about">Tentang</a></span>
+      <span class="np-l">
+        <div class="nd">
+          <a class="nl nl-wm" href="cerita/"><span class="wm-s" data-i18n="wm.s">Cerita</span><span class="wm-w">IBUK</span></a>
+          <button type="button" class="nd-t" aria-expanded="false" aria-controls="sub-cerita" aria-label="Submenu Cerita IBUK"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="sub" id="sub-cerita">
+            <a href="cerita/" data-i18n="sm.c1">Baca cerita</a>
+            <a href="cerita/#composer" data-i18n="sm.c2">Tulis cerita</a>
+            <a href="cerita/?topik=buku" data-i18n="sm.c3">Cerita dari buku</a>
+            <hr>
+            <a href="buku/" data-i18n="sm.c4">Buku Rumah di Rantau</a>
+            <a href="#momcast" data-i18n="sm.c5">Podcast Mom Cast</a>
+          </div>
+        </div>
+        <div class="nd">
+          <a class="nl" href="#about" data-i18n="nav.about">Tentang</a>
+          <button type="button" class="nd-t" aria-expanded="false" aria-controls="sub-tentang" aria-label="Submenu Tentang"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="sub" id="sub-tentang">
+            <a href="#about" data-i18n="sm.a1">Apa itu IBUK?</a>
+            <a href="#visi" data-i18n="sm.a2">Visi &amp; misi</a>
+            <a href="identitas/" data-i18n="sm.a3">Cerita di balik logo</a>
+            <a href="#programs" data-i18n="sm.a4">Program</a>
+            <a href="#faq" data-i18n="sm.a5">Tanya jawab</a>
+          </div>
+        </div>
+      </span>
       <a href="#top" class="brand" aria-label="IBUK"><span class="brand-mark"><img src="assets/logo.png" alt=""></span><span class="brand-word">IBUK<small>Ibu Berdaya di UK</small></span></a>
-      <span class="np-r"><a class="nl" href="#events" data-i18n="nav.events">Acara</a>
-      <a class="nl" href="#team" data-i18n="nav.team">Tim</a></span>
+      <span class="np-r">
+        <a class="nl" href="#events" data-i18n="nav.events">Acara</a>
+        <div class="nd">
+          <a class="nl" href="#team" data-i18n="nav.team">Tim</a>
+          <button type="button" class="nd-t" aria-expanded="false" aria-controls="sub-tim" aria-label="Submenu Tim"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="sub sub-2" id="sub-tim">
+            <a class="full" href="#team" data-i18n="sm.t0">Semua relawan</a>
+            <a href="#team-core" data-i18n="sm.t1">Tim inti</a><a href="#team-membership">Membership &amp; Outreach</a><a href="#team-creative">Creative</a><a href="#team-cast">Cast</a><a href="#team-guides">Guides</a><a href="#team-talks">Talks</a><a href="#team-meetup">Meet-up</a>
+            <hr>
+            <a class="full" href="relawan/" data-i18n="sm.t8">Jadi relawan</a>
+          </div>
+        </div>
+      </span>
       <a class="nl nl-m" href="gabung/" data-i18n="nav.join">Gabung</a>
       <a class="nl nl-m acct-link" href="masuk/" data-i18n="nav.login">Masuk</a>
     </div>
@@ -152,7 +186,7 @@
       <h2 class="h2" data-i18n="about.h">Apa itu IBUK?</h2>
       <p class="lead" data-i18n="about.lead">Ibu Berdaya di UK (IBUK) adalah sebuah komunitas yang menghadirkan ruang aman dan suportif bagi para ibu Indonesia yang sedang tinggal di UK.</p>
       <p class="lead" data-i18n="about.lead2">IBUK hadir sebagai tempat untuk saling mendukung, berbagi cerita dan pengalaman, belajar bersama, serta bertumbuh sebagai ibu dan individu.</p>
-      <figure class="visi">
+      <figure class="visi" id="visi">
         <figcaption class="eyebrow" data-i18n="vis.k">Visi</figcaption>
         <blockquote data-i18n="vis.t">Membangun sebuah komunitas dimana para ibu Indonesia yang tinggal di UK dapat lebih percaya diri dan tidak merasa sendirian.</blockquote>
       </figure>
