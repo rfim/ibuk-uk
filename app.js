@@ -99,7 +99,7 @@ const EN = {
   "ev.rsvp": "RSVP for the Year-End Gathering", "ev.rsvp2": "RSVP now",
   "ev.past": "Past event", "ev.r.k": "PKJS training",
   "ev.r.d": "Basic Mental Health Care training (PKJS) to strengthen the mental resilience of the Indonesian diaspora community in the United Kingdom.",
-  "ev.photos": "See the photos",
+  "ev.photos": "See the photos", "ev.mon": "Dec 2026", "ev.map": "Open map",
   "team.eyebrow": "Our team", "team.h": "meet the", "team.h2": "team",
   "team.lead": "IBUK is run by mothers who make time between studying, working and looking after their families.",
   "join.eyebrow": "Join", "join.h": "There's a place for you here.",
@@ -154,7 +154,18 @@ function setLang(l) {
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
   renderTeam();
   syncAcct();
+  countdown();
   try { localStorage.setItem("ibuk-lang", l); } catch (e) {}
+}
+
+/* ---- "12 hari lagi" beside the next event; hidden once the day has passed ---- */
+function countdown() {
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const [y, m, d] = el.dataset.count.split("-").map(Number), now = new Date();
+    const n = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    el.hidden = n < 0;
+    el.textContent = lang === "en" ? (n === 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`) : (n === 0 ? "Hari ini" : n === 1 ? "Besok" : `${n} hari lagi`);
+  });
 }
 
 /* ---- team tabs + polaroids ---- */
