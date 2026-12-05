@@ -53,7 +53,8 @@ const EN = {
   "hero.h1a": "Connect, learn,", "hero.h1b": "and", "hero.h1c": "grow together.",
   "hero.lead": "A home for Indonesian mothers across the United Kingdom: a place to share stories, lift each other up and learn something new.",
   "cta.volunteer": "Volunteer with us", "pr.spotify": "Listen here", "cta.read": "Read mums' stories", "cta.join": "Join the community",
-  "proof.s": "stories from mums abroad", "proof.t": "volunteer teams", "proof.v": "volunteer mums",
+  "proof.a": "mums", "proof.b": "have shared their stories from abroad",
+  "hs.label": "Latest stories", "hs.book": "Rumah di Rantau author", "hs.read": "Read story", "ev.mon3": "Dec", "ev.short": "Sunday 2 pm · London &amp; Zoom", "ev.rsvp3": "RSVP",
   "ev.next": "Next event", "ev.when": "Sunday, 20 December 2026 · 2 pm", "ev.zoom": "Also on Zoom", "ev.more": "Find out more",
   "strip.h": "Working with", "strip.saga": "Pustaka SAGA, publisher",
   "on.visi": "Vision &amp; mission", "on.prog": "See the programmes", "on.team": "Meet the team", "on.events": "See events", "on.services": "All services", "on.cast": "Meet the Mom Cast team",
@@ -155,8 +156,56 @@ function setLang(l) {
   renderTeam();
   syncAcct();
   countdown();
+  if (window.homeDeck) homeDeck();
   try { localStorage.setItem("ibuk-lang", l); } catch (e) {}
 }
+
+/* ---- home: the story deck. One real story at a time from the Cerita feed, newest first; it turns by itself,
+   by the arrows, or by a swipe. The first card is in the HTML, so the page still reads if the feed fails. ---- */
+(function () {
+  const card = document.getElementById("hs-card");
+  if (!card) return;
+  const esc = IBUK.esc, pager = document.getElementById("hs-pager"), count = document.getElementById("hs-count"), deck = document.getElementById("hs-deck");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ARROW = '<svg width="14" height="10" aria-hidden="true"><use href="#arrow"/></svg>';
+  let list = [], i = 0, timer = 0, held = false;
+  const lede = t => { t = String(t || "").replace(/\s+/g, " ").trim(); if (t.length <= 170) return t; const c = t.slice(0, 170); return c.slice(0, Math.max(c.lastIndexOf(" "), 100)).replace(/[\s,;:.]+$/, "") + "…"; };
+  const by = s => s.source === "book" ? (lang === "en" ? "Rumah di Rantau author" : "Penulis Rumah di Rantau") : esc(s.author_city || "UK") + " · " + IBUK.ago(s.published_at || s.created_at);
+  function paint() {
+    const s = list[i];
+    if (!s) return;
+    card.classList.toggle("long", s.title.length > 44);
+    card.href = R + "cerita/#" + encodeURIComponent(s.source === "book" ? s.slug : "c" + s.id);
+    card.innerHTML = `<span class="hs-top"><span class="hs-topic">${esc(s.topic)}</span><span class="hs-q" aria-hidden="true">“</span></span>
+      <b class="hs-title">${esc(s.title)}</b><span class="hs-lede">${esc(lede(s.body))}</span>
+      <span class="hs-by"><span class="hs-av">${s.photo ? `<img src="${esc(R + s.photo)}" alt="" width="46" height="46">` : esc(IBUK.initials(s.author_name))}</span><span class="hs-who"><b>${esc(s.author_name)}</b><small>${by(s)}</small></span><span class="hs-go"><span>${lang === "en" ? "Read story" : "Baca cerita"}</span>${ARROW}</span></span>`;
+    count.textContent = `${i + 1} / ${list.length}`;
+  }
+  function go(n) {
+    if (list.length < 2) return;
+    i = (n + list.length) % list.length;
+    if (calm) return paint();
+    card.classList.add("out");
+    setTimeout(() => { paint(); card.classList.remove("out"); }, 240);
+  }
+  const play = () => { clearInterval(timer); if (!calm && list.length > 1) timer = setInterval(() => { if (!held && !document.hidden) go(i + 1); }, 6500); };
+  document.getElementById("hs-prev").addEventListener("click", () => { go(i - 1); play(); });
+  document.getElementById("hs-next").addEventListener("click", () => { go(i + 1); play(); });
+  const side = deck.closest(".hs");
+  ["pointerenter", "focusin"].forEach(e => side.addEventListener(e, () => { held = true; }));
+  ["pointerleave", "focusout"].forEach(e => side.addEventListener(e, () => { held = false; }));
+  let x0 = null;
+  deck.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  deck.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); play(); } }, { passive: true });
+  window.homeDeck = () => { if (list.length) paint(); };   /* setLang repaints the by-line */
+  IBUK.api("/stories_feed?select=id,slug,title,body,topic,source,author_name,author_city,photo,published_at,created_at&order=published_at.desc.nullsfirst,created_at.desc&limit=60").then(rows => {
+    if (!Array.isArray(rows) || !rows.length) return;
+    const n = new Set(rows.map(r => r.author_name)).size, el = document.getElementById("hs-n");
+    if (el && n > 25) el.textContent = n;
+    list = rows.slice(0, 6);
+    paint(); pager.hidden = list.length < 2; play();
+  }).catch(() => {});
+})();
 
 /* ---- "12 hari lagi" beside the next event; hidden once the day has passed ---- */
 function countdown() {
