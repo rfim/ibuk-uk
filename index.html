@@ -15,9 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Marcellus&family=Inter:wght@400;500;600&family=Poppins:wght@600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,900,100,1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app/app.css">
 <script>try{var m=localStorage.getItem('ibuk-mode');if(m)document.documentElement.dataset.mode=m;}catch(e){}</script>
 </head>
-<body>
+<body data-page="home">
 <a class="skip" href="#main" data-i18n="skip">Langsung ke konten</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -26,76 +27,7 @@
   <symbol id="branch" viewBox="0 0 200 200"><g fill="currentColor"><path d="M100 196 C98 150 96 100 104 8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M101 160c-20-4-38-18-44-40 22 2 38 16 44 40z"/><path d="M101 160c18-8 32-24 34-46-20 6-32 22-34 46z"/><path d="M100 118c-18-6-32-20-36-40 20 4 34 18 36 40z"/><path d="M101 118c16-8 28-24 30-44-18 6-30 22-30 44z"/><path d="M101 78c-14-6-24-18-26-34 16 4 26 16 26 34z"/><path d="M102 78c12-8 20-20 22-36-14 6-22 18-22 36z"/><path d="M103 40c-8-6-12-16-12-28 10 6 14 16 12 28z"/></g></symbol>
 </svg>
 
-<header class="nav" id="nav">
-  <div class="bar"><span data-i18n="bar.text">Year-End Family Gathering · 20 Desember 2026, London &amp; Zoom.</span><a href="rsvp/" data-i18n="bar.link">RSVP sekarang</a></div>
-  <div class="wrap nav-inner">
-    <div class="util-pill">
-      <button type="button" class="mode-btn" aria-label="Mode gelap / dark mode" aria-pressed="false">
-        <svg class="i-moon" viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 13A8 8 0 0 1 15 3z" fill="currentColor"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
-      </button>
-      <div class="lang" role="group" aria-label="Bahasa / Language">
-        <button type="button" data-lang="id" aria-pressed="true">ID</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-    </div>
-
-    <a href="#top" class="brand brand-m" aria-label="IBUK"><span class="brand-mark"><img src="assets/logo.png" alt=""></span><span class="brand-word">IBUK</span></a>
-
-    <div class="nav-pill">
-      <span class="np-l">
-        <div class="nd">
-          <a class="nl nl-wm" href="cerita/"><span class="wm-s" data-i18n="wm.s">Cerita</span><span class="wm-w">IBUK</span></a>
-          <button type="button" class="nd-t" aria-expanded="false" aria-controls="sub-cerita" aria-label="Submenu Cerita IBUK"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="sub" id="sub-cerita">
-            <a href="cerita/" data-i18n="sm.c1">Baca cerita</a>
-            <a href="cerita/#composer" data-i18n="sm.c2">Tulis cerita</a>
-            <a href="cerita/?topik=buku" data-i18n="sm.c3">Cerita dari buku</a>
-            <hr>
-            <a href="buku/" data-i18n="sm.c4">Buku Rumah di Rantau</a>
-            <a href="#momcast" data-i18n="sm.c5">Podcast Mom Cast</a>
-          </div>
-        </div>
-        <div class="nd">
-          <a class="nl" href="#about" data-i18n="nav.about">Tentang</a>
-          <button type="button" class="nd-t" aria-expanded="false" aria-controls="sub-tentang" aria-label="Submenu Tentang"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="sub" id="sub-tentang">
-            <a href="#about" data-i18n="sm.a1">Apa itu IBUK?</a>
-            <a href="#visi" data-i18n="sm.a2">Visi &amp; misi</a>
-            <a href="identitas/" data-i18n="sm.a3">Cerita di balik logo</a>
-            <a href="#programs" data-i18n="sm.a4">Program</a>
-            <a href="#faq" data-i18n="sm.a5">Tanya jawab</a>
-          </div>
-        </div>
-      </span>
-      <a href="#top" class="brand" aria-label="IBUK"><span class="brand-mark"><img src="assets/logo.png" alt=""></span><span class="brand-word">IBUK<small>Ibu Berdaya di UK</small></span></a>
-      <span class="np-r">
-        <a class="nl" href="#events" data-i18n="nav.events">Acara</a>
-        <div class="nd">
-          <a class="nl" href="#team" data-i18n="nav.team">Tim</a>
-          <button type="button" class="nd-t" aria-expanded="false" aria-controls="sub-tim" aria-label="Submenu Tim"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="sub sub-2" id="sub-tim">
-            <a class="full" href="#team" data-i18n="sm.t0">Semua relawan</a>
-            <a href="#team-core" data-i18n="sm.t1">Tim inti</a><a href="#team-membership">Membership &amp; Outreach</a><a href="#team-creative">Creative</a><a href="#team-cast">Cast</a><a href="#team-guides">Guides</a><a href="#team-talks">Talks</a><a href="#team-meetup">Meet-up</a>
-            <hr>
-            <a class="full" href="relawan/" data-i18n="sm.t8">Jadi relawan</a>
-          </div>
-        </div>
-      </span>
-      <a class="nl nl-m" href="gabung/" data-i18n="nav.join">Gabung</a>
-      <a class="nl nl-m acct-link" href="masuk/" data-i18n="nav.login">Masuk</a>
-    </div>
-
-    <div class="nav-r">
-      <a href="masuk/" class="nav-login acct-link" data-i18n="nav.login">Masuk</a>
-      <a href="gabung/" class="pbtn pbtn-sm pbtn-gold join-btn"><span class="pbtn-t" data-i18n="nav.join">Gabung</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a>
-      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-<section class="hero" id="top">
+<main id="main" class="hero home-hero">
   <div class="hero-bg" aria-hidden="true">
     <svg class="leaves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g><use href="#branch" x="-40" y="420" width="380" height="380" transform="rotate(-24 150 610)"/></g>
@@ -110,7 +42,7 @@
     <div class="hero-copy">
       <p class="eyebrow"><span class="flag" aria-hidden="true"><i></i><i></i></span><span data-i18n="hero.eyebrow">Komunitas Ibu Berdaya di UK</span></p>
       <h1 class="h1"><span data-i18n="hero.h1a">Terhubung, belajar,</span><br><span data-i18n="hero.h1b">dan</span> <span class="script" data-i18n="hero.h1c">tumbuh bersama.</span></h1>
-      <p class="hero-lead" data-i18n="hero.lead">IBUK adalah rumah bagi ibu-ibu Indonesia di Inggris Raya. Tempat berbagi cerita, saling menguatkan, dan belajar hal baru, jauh dari kampung halaman tapi tidak pernah sendirian.</p>
+      <p class="hero-lead" data-i18n="hero.lead">Rumah bagi ibu-ibu Indonesia di Inggris Raya: tempat berbagi cerita, saling menguatkan, dan belajar hal baru.</p>
       <div class="row">
         <a href="cerita/" class="pbtn pbtn-gold"><span class="pbtn-t" data-i18n="cta.read">Baca cerita ibu</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a>
         <a href="gabung/" class="pbtn pbtn-ghost"><span class="pbtn-t" data-i18n="cta.join">Gabung komunitas</span></a>
@@ -131,292 +63,21 @@
           <li><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></svg><span>Nansen Village, 21 Woodside Ave, London N12 8AQ</span></li>
           <li><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></g></svg><span data-i18n="ev.zoom">Juga via Zoom</span></li>
         </ul>
-        <div class="row"><a href="rsvp/" class="pbtn pbtn-sm pbtn-gold"><span class="pbtn-t" data-i18n="ev.rsvp2">RSVP sekarang</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a><a href="#events" class="pbtn pbtn-sm pbtn-ghost"><span class="pbtn-t" data-i18n="ev.more">Selengkapnya</span></a></div>
+        <div class="row"><a href="rsvp/" class="pbtn pbtn-sm pbtn-gold"><span class="pbtn-t" data-i18n="ev.rsvp2">RSVP sekarang</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a><a href="acara/" class="pbtn pbtn-sm pbtn-ghost"><span class="pbtn-t" data-i18n="ev.more">Selengkapnya</span></a></div>
       </div>
     </div>
   </div>
-</section>
-
-<section class="strip" aria-labelledby="strip-h">
-  <div class="strip-in">
-    <h2 id="strip-h" data-i18n="strip.h">Berkolaborasi dengan</h2>
-    <ul>
-      <li><i></i>PPI UK</li>
-      <li><i></i>KBRI London</li>
-      <li><i></i><span data-i18n="strip.diaspora">Diaspora Indonesia di UK</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="ed" id="cerita">
-  <div class="wrap">
-    <div class="ed-head rv">
-      <div>
-        <p class="eyebrow" data-i18n="st.eyebrow">Cerita IBUK</p>
-        <h2 class="h2"><span data-i18n="st.h">Setiap ibu punya</span> <span class="script" data-i18n="st.h2">cerita.</span></h2>
-      </div>
-      <p class="lead" style="max-width:30em;margin:0" data-i18n="st.lead">Cerita pendek dari ibu-ibu Indonesia di Inggris: tentang merantau, mengasuh, belajar, dan bertumbuh. Baca, beri peluk, lalu tulis cerita Anda sendiri.</p>
-    </div>
-    <div class="stories rv" id="home-stories">
-      <a class="scard" href="cerita/#rima-nadhira"><span class="scard-top"><span class="av"><img src="assets/cerita/rima-nadhira.jpg" alt="" loading="lazy"></span><span><b>Rima Nadhira</b><small>Rumah di Rantau</small></span></span><h3>Katanya Sekolah di Inggris Gratis?</h3><p>Pengalaman pertama mengenalkan anak pada sistem sekolah di Inggris, untuk orang tua Indonesia yang akan mengantar anaknya masuk sekolah di luar negeri.</p><span class="scard-foot"><span class="chip">Sekolah anak</span></span></a>
-      <a class="scard" href="cerita/#fathimah-fildzah-izzati"><span class="scard-top"><span class="av"><img src="assets/cerita/fathimah-fildzah-izzati.jpg" alt="" loading="lazy"></span><span><b>Fathimah Fildzah Izzati</b><small>Rumah di Rantau</small></span></span><h3>Merawat dalam Sunyi</h3><p>Renungan tentang kerja-kerja merawat yang dijalani seorang ibu sekaligus mahasiswi PhD, dilihat dari kehidupan kelas pekerja.</p><span class="scard-foot"><span class="chip">Studi</span></span></a>
-    </div>
-    <div class="row stories-cta rv">
-      <a href="cerita/" class="pbtn"><span class="pbtn-t" data-i18n="st.all">Baca semua cerita</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a>
-      <a href="cerita/#composer" class="pbtn pbtn-soft"><span class="pbtn-t" data-i18n="st.write">Tulis cerita Anda</span></a>
-    </div>
-    <div class="cta-in alt book-band rv">
-      <div>
-        <p class="eyebrow" data-i18n="bk.eyebrow">Buku IBUK</p>
-        <h3>Rumah <span class="script">di Rantau</span></h3>
-        <p data-i18n="bk.p">Kumpulan cerita ibu-ibu Indonesia yang merantau di Inggris, ditulis oleh para ibu sendiri. Rp135.000, dikirim ke alamat di Indonesia.</p>
-      </div>
-      <div class="row">
-        <a href="buku/" class="pbtn"><span class="pbtn-t" data-i18n="bk.b">Pesan buku</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a>
-        <a href="cerita/?topik=buku" class="book-more" data-i18n="bk.more">Kenali para penulis</a>
-      </div>
+  <div class="wrap home-base">
+    <div class="partners">
+      <h2 data-i18n="strip.h">Berkolaborasi dengan</h2>
+      <ul>
+        <li><img src="assets/partners/ppi-uk.jpg" alt="" width="34" height="34"><span>PPI UK</span></li>
+        <li><img src="assets/partners/kbri-london.jpg" alt="" width="34" height="34"><span>KBRI London</span></li>
+        <li class="wide"><img src="assets/partners/saga.jpg" alt="" width="68" height="34"><span data-i18n="strip.saga">Penerbit Pustaka SAGA</span></li>
+      </ul>
     </div>
   </div>
-</section>
-
-<section class="ed ed-about" id="about">
-  <div class="wrap split">
-    <div class="rv">
-      <p class="eyebrow" data-i18n="about.eyebrow">Tentang kami</p>
-      <h2 class="h2" data-i18n="about.h">Apa itu IBUK?</h2>
-      <p class="lead" data-i18n="about.lead">Ibu Berdaya di UK (IBUK) adalah sebuah komunitas yang menghadirkan ruang aman dan suportif bagi para ibu Indonesia yang sedang tinggal di UK.</p>
-      <p class="lead" data-i18n="about.lead2">IBUK hadir sebagai tempat untuk saling mendukung, berbagi cerita dan pengalaman, belajar bersama, serta bertumbuh sebagai ibu dan individu.</p>
-      <figure class="visi" id="visi">
-        <figcaption class="eyebrow" data-i18n="vis.k">Visi</figcaption>
-        <blockquote data-i18n="vis.t">Membangun sebuah komunitas dimana para ibu Indonesia yang tinggal di UK dapat lebih percaya diri dan tidak merasa sendirian.</blockquote>
-      </figure>
-    </div>
-    <div class="collage rv" aria-hidden="true">
-      <svg class="leaves" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
-        <g><use href="#branch" x="-60" y="300" width="320" height="320" transform="rotate(-20 100 460)"/></g>
-        <g><use href="#branch" x="380" y="-40" width="280" height="280" transform="rotate(150 520 100)"/></g>
-      </svg>
-      <span class="sticker s1" data-i18n="st.1">ibu untuk ibu</span>
-      <span class="sticker s3">🇮🇩 × 🇬🇧</span>
-      <div class="collage-in">
-        <div class="big"><span data-i18n="col.a">Jauh dari rumah,</span><span class="script" data-i18n="col.b">tidak sendirian.</span></div>
-        <p data-i18n="col.p">Dari obrolan santai sampai pelatihan kesehatan jiwa, IBUK hadir untuk setiap babak hidup Anda di Inggris.</p>
-      </div>
-      <span class="sticker s2" data-i18n="st.2">connect · learn · grow</span>
-    </div>
-  </div>
-  <div class="wrap vm">
-    <div class="rv">
-      <p class="eyebrow" data-i18n="mis.k">Misi</p>
-      <ol class="pillars misi">
-        <li><span class="num">01</span><div><b data-i18n="m1">Mendukung satu sama lain untuk tumbuh bersama</b></div></li>
-        <li><span class="num">02</span><div><b data-i18n="m2">Berbagi cerita, memudahkan hidup, dan menguatkan sesama</b></div></li>
-        <li><span class="num">03</span><div><b data-i18n="m3">Membangun persahabatan, mengurangi kesepian, membuat komunitas dimana para ibu merasa didengar</b></div></li>
-      </ol>
-    </div>
-    <div class="logo-mean rv">
-      <div class="logo-plate"><img src="assets/logo-full.png" alt="Logo IBUK: siluet ibu dan anak, bendera UK dan Indonesia, serta daun, dengan tulisan IBUK" width="330" height="400" loading="lazy"></div>
-      <div>
-        <p class="eyebrow" data-i18n="lg.k">Makna logo</p>
-        <dl>
-          <div><dt data-i18n="lg1.t">Siluet ibu &amp; anak</dt><dd data-i18n="lg1.d">Kasih sayang hangat yang menguatkan.</dd></div>
-          <div><dt data-i18n="lg2.t">Bendera UK</dt><dd data-i18n="lg2.d">Tempat bertumbuh, berdaya, dan berkontribusi.</dd></div>
-          <div><dt data-i18n="lg3.t">Bendera Indonesia</dt><dd data-i18n="lg3.d">Memegang teguh identitas Indonesia.</dd></div>
-          <div><dt data-i18n="lg4.t">Daun</dt><dd data-i18n="lg4.d">Proses bertumbuh, berkembang, dan memberi makna.</dd></div>
-          <div><dt data-i18n="lg5.t">Warna hijau</dt><dd data-i18n="lg5.d">Simbol ketangguhan dan keberdayaan.</dd></div>
-        </dl>
-        <a class="lg-more" href="identitas/"><span data-i18n="lg.more">Cerita di balik logo</span> <svg width="14" height="10" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="ed ed-dark" id="programs">
-  <div class="wrap">
-    <div class="ed-head rv">
-      <div>
-        <p class="eyebrow" data-i18n="prog.eyebrow">Program</p>
-        <h2 class="h2" data-i18n="prog.h">Satu komunitas, banyak cara untuk terlibat.</h2>
-      </div>
-      <p class="lead" style="max-width:30em;margin:0" data-i18n="prog.lead">Setiap program dijalankan oleh tim relawan sendiri. Pilih yang paling dekat dengan minat Anda.</p>
-    </div>
-    <div class="cards">
-      <article class="pcard rv"><div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></g></svg></div><h3>Mom <span class="script">Talks</span></h3><p data-i18n="pr.talks">Merancang dan memfasilitasi sesi diskusi serta berbagi antarsesama anggota melalui grup WhatsApp IBUK.</p></article>
-      <article class="pcard rv"><div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/></g></svg></div><h3>Mom <span class="script">Guides</span></h3><p data-i18n="pr.guides">Menyusun panduan praktis dan informatif yang relevan dengan kebutuhan para ibu di UK.</p></article>
-      <article class="pcard rv"><div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 14.2c.6-.1 1.3-.2 2-.2 3.3 0 6 2.5 6 6"/></g></svg></div><h3>Mom <span class="script">Meet-up</span></h3><p data-i18n="pr.meet">Merencanakan dan mengoordinasikan kegiatan kumpul komunitas, baik tatap muka maupun daring.</p></article>
-      <article class="pcard rv"><div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g></svg></div><h3>Mom <span class="script">Cast</span></h3><p data-i18n="pr.cast">Memproduksi podcast IBUK, dari perencanaan topik sampai publikasi.</p><a class="pcard-link" href="#momcast" data-cast-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 9.5c3.5-1 7-.7 10 1M7.6 12.6c3-.8 5.8-.5 8.3.9M8.2 15.5c2.4-.6 4.6-.4 6.6.7" fill="none" stroke="#1b4a31" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="pr.spotify">Dengarkan di sini</span></a></article>
-      <article class="pcard rv"><div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></g></svg></div><h3>Mom <span class="script">Creative</span></h3><p data-i18n="pr.creative">Membuat desain dan materi publikasi, serta membantu mengelola media sosial IBUK.</p></article>
-      <article class="pcard rv"><div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></g></svg></div><h3>Mom <span class="script">Membership</span></h3><p data-i18n="pr.member">Mendata anggota, menyambut anggota baru, dan menjaga komunikasi dengan seluruh anggota komunitas.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="cta-band" style="padding-top:60px">
-  <div class="wrap rv">
-    <div class="cta-in">
-      <h3 data-i18n="band1">Punya waktu dan semangat untuk berbagi? Jadilah relawan IBUK.</h3>
-      <a href="relawan/" class="pbtn"><span class="pbtn-t" data-i18n="cta.volunteer">Daftar jadi relawan</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a>
-    </div>
-  </div>
-</section>
-
-<section class="ed" id="events">
-  <div class="wrap">
-    <div class="ed-center rv">
-      <p class="eyebrow" data-i18n="evs.eyebrow">Acara</p>
-      <h2 class="h2" data-i18n="evs.h">Sampai jumpa di acara berikutnya.</h2>
-      <p class="lead" data-i18n="evs.lead">Info terbaru selalu kami umumkan lebih dulu di Instagram @ibuberdaya.uk.</p>
-    </div>
-    <div class="events">
-      <article class="ev ev-gather rv">
-        <div class="ev-top">
-          <span class="stamp" data-i18n="ev.next">Acara berikutnya</span>
-          <svg class="confetti" viewBox="0 0 120 90" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="#f2b51d"/><circle cx="60" cy="12" r="6" fill="#d8336e"/><circle cx="96" cy="30" r="10" fill="#2f6b48"/><circle cx="44" cy="52" r="5" fill="#c8202f"/><circle cx="84" cy="70" r="7" fill="#f2b51d"/><path d="M10 70l8-6M30 80l10 2M106 8l6 6" stroke="#1f5236" stroke-width="3" stroke-linecap="round"/></svg>
-          <p style="margin:0 0 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600" data-i18n="ev.with">Bersama PPI UK</p>
-          <h3>Year-End Family Gathering</h3>
-        </div>
-        <div class="ev-body">
-          <p data-i18n="ev.desc">Penutup tahun bersama keluarga besar IBUK: makan bersama, bermain dengan anak-anak, dan merayakan setahun perjalanan kita. Bisa hadir langsung atau bergabung lewat Zoom.</p>
-          <ul class="event-meta">
-            <li><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></svg><span data-i18n="ev.when">Minggu, 20 Desember 2026 · 14.00</span></li>
-            <li><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></svg><span>Nansen Village, 21 Woodside Ave, London N12 8AQ</span></li>
-            <li><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></g></svg><span data-i18n="ev.zoom">Juga via Zoom</span></li>
-          </ul>
-          <a href="rsvp/" class="pbtn pbtn-soft"><span class="pbtn-t" data-i18n="ev.rsvp">RSVP Year-End Gathering</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a>
-        </div>
-      </article>
-      <article class="ev ev-resil rv">
-        <div class="ev-top">
-          <span class="stamp" data-i18n="ev.past">Telah berlangsung</span>
-          <p style="margin:0 0 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.85)" data-i18n="ev.r.k">Pelatihan PKJS</p>
-          <h3>Resilience Across Borders</h3>
-        </div>
-        <div class="ev-body">
-          <p data-i18n="ev.r.d">Pelatihan Perawatan Kesehatan Jiwa Sederhana (PKJS) untuk memperkuat ketahanan jiwa komunitas diaspora Indonesia di Inggris Raya.</p>
-          <a href="https://www.instagram.com/ibuberdaya.uk/" target="_blank" rel="noopener" class="pbtn pbtn-soft"><span class="pbtn-t" data-i18n="ev.photos">Lihat dokumentasi</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="ed ed-dark" id="team">
-  <svg class="sprig sprig-a" aria-hidden="true"><use href="#sprig"/></svg>
-  <svg class="sprig sprig-b" aria-hidden="true"><use href="#sprig"/></svg>
-  <div class="wrap">
-    <div class="team-head rv">
-      <h2 class="tt tt-xl"><span class="tt-n" data-i18n="team.h">kenalan dengan</span> <span class="tt-t" data-i18n="team.h2">tim IBUK</span></h2>
-      <p class="lead" data-i18n="team.lead">IBUK dijalankan oleh ibu-ibu yang meluangkan waktu di sela kuliah, kerja, dan mengurus keluarga.</p>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Tim"></div>
-    <div id="team-panels"></div>
-  </div>
-</section>
-
-<section class="ed" id="join">
-  <div class="wrap">
-    <div class="ed-center rv">
-      <p class="eyebrow" data-i18n="join.eyebrow">Gabung</p>
-      <h2 class="h2" data-i18n="join.h">Ada tempat untuk Anda di sini.</h2>
-    </div>
-    <div class="join">
-      <div class="jcard rv"><span class="k">01</span><h3 data-i18n="j1.t">Gabung komunitas</h3><p data-i18n="j1.d">Isi formulir pendaftaran di situs ini. Setelah diverifikasi, tautan grup WhatsApp IBUK muncul di halaman anggota Anda.</p><a href="gabung/" class="pbtn pbtn-soft pbtn-sm"><span class="pbtn-t" data-i18n="j1.b">Daftar anggota</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a></div>
-      <div class="jcard rv"><span class="k">02</span><h3 data-i18n="j2.t">Datang ke acara</h3><p data-i18n="j2.d">Ikut meet-up, Mom Talks, atau family gathering, sendiri atau bersama keluarga.</p><a href="#events" class="pbtn pbtn-soft pbtn-sm"><span class="pbtn-t" data-i18n="j2.b">Lihat acara</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a></div>
-      <div class="jcard rv"><span class="k">03</span><h3 data-i18n="j3.t">Jadi relawan</h3><p data-i18n="j3.d">Pilih satu dari enam divisi. Tidak perlu pengalaman, cukup niat untuk berbagi.</p><a href="relawan/" class="pbtn pbtn-soft pbtn-sm"><span class="pbtn-t" data-i18n="cta.volunteer">Daftar jadi relawan</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a></div>
-    </div>
-  </div>
-</section>
-
-<section class="ed ed-tight" id="links" style="padding-top:10px">
-  <div class="wrap">
-    <div class="ed-center rv" style="margin-bottom:26px">
-      <p class="eyebrow" data-i18n="lk.eyebrow">Layanan</p>
-      <h2 class="h2" data-i18n="lk.h">Semua bisa dari sini</h2>
-      <p class="lead" data-i18n="lk.lead">Tidak perlu pindah ke formulir lain. Semuanya diisi langsung di situs IBUK.</p>
-    </div>
-    <ul class="links rv">
-      <li><a href="cerita/"><span class="lk-t" data-i18n="lk.story">Baca &amp; tulis Cerita IBUK</span><small data-i18n="lk.story.s">Peluk dan balas cerita</small><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a></li>
-      <li><a href="gabung/"><span class="lk-t" data-i18n="lk.wa">Gabung komunitas &amp; grup WhatsApp IBUK</span><small data-i18n="lk.wa.s">Formulir anggota</small><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a></li>
-      <li><a href="rsvp/"><span class="lk-t" data-i18n="lk.rsvp">RSVP Year-End Gathering</span><small data-i18n="lk.rsvp.s">20 Des 2026 · London &amp; Zoom</small><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a></li>
-      <li><a href="buku/"><span class="lk-t" data-i18n="lk.book">Pesan buku Rumah di Rantau</span><small>Rp135.000</small><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a></li>
-      <li><a href="relawan/"><span class="lk-t" data-i18n="lk.vol">Daftar jadi relawan IBUK</span><small data-i18n="lk.vol.s">6 divisi</small><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a></li>
-      <li id="momcast"><button type="button" class="cast-btn" aria-expanded="false" aria-controls="cast-player"><span class="lk-t" data-i18n="lk.cast">Mom Cast IBUK</span><small data-i18n="lk.cast.s">Podcast · putar di sini</small><span class="pbtn-i"><svg class="i-play" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></span></button>
-        <div class="cast-player" id="cast-player" hidden></div></li>
-      <li><a href="anggota/"><span class="lk-t" data-i18n="lk.member">Halaman anggota</span><small data-i18n="lk.member.s">Status, acara, dan pesanan Anda</small><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a></li>
-      <li><a href="https://www.instagram.com/ibuberdaya.uk/" target="_blank" rel="noopener"><span class="lk-t" data-i18n="lk.ig">Instagram IBUK</span><small>@ibuberdaya.uk ↗</small><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sij" id="stirring-in-joy" aria-labelledby="sij-h">
-  <div class="wrap rv">
-    <div class="sij-in">
-      <svg class="sij-ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h32v6a12 12 0 0 1-12 12h-8A12 12 0 0 1 8 28z"/><path d="M4 22h40"/><path d="M30 6l-8 16"/><path d="M18 14c0-2 2-2 2-4M24 14c0-2 2-2 2-4" opacity=".6"/></g></svg>
-      <div class="sij-copy">
-        <h2 id="sij-h"><span class="script">Stirring in Joy</span> <span class="sij-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="sij.n">Khusus London · jumlah terbatas</span></span></h2>
-        <p data-i18n="sij.p">Rindu masakan rumah? Pesan makanan dari dapur Stirring in Joy.</p>
-      </div>
-      <a href="https://www.instagram.com/ibuberdaya.uk/" target="_blank" rel="noopener" class="pbtn pbtn-soft pbtn-sm sij-order"><span class="pbtn-t" data-i18n="sij.b">Pesan makanan</span><span class="pbtn-i"><svg width="14" height="10"><use href="#arrow"/></svg></span></a>
-    </div>
-  </div>
-</section>
-
-<section class="ed ed-tight" id="faq" style="padding-top:20px">
-  <div class="wrap">
-    <div class="ed-center rv" style="margin-bottom:30px">
-      <p class="eyebrow">FAQ</p>
-      <h2 class="h2" data-i18n="faq.h">Pertanyaan yang sering muncul</h2>
-    </div>
-    <div class="faq rv">
-      <details><summary data-i18n="q1">Siapa saja yang bisa bergabung dengan IBUK?</summary><p data-i18n="a1">Semua ibu Indonesia yang tinggal di Inggris Raya, baik pelajar, pekerja, maupun ibu rumah tangga, di kota mana pun.</p></details>
-      <details><summary data-i18n="q2">Apakah ada biaya keanggotaan?</summary><p data-i18n="a2">Sebagian besar kegiatan IBUK terbuka dan gratis. Bila ada acara berbayar, informasinya akan kami umumkan di Instagram.</p></details>
-      <details><summary data-i18n="q3">Saya tidak tinggal di London. Apakah tetap bisa ikut?</summary><p data-i18n="a3">Tentu. Banyak kegiatan kami juga diadakan secara daring lewat Zoom, dan meet-up diadakan di berbagai kota.</p></details>
-      <details><summary data-i18n="q4">Bagaimana cara menjadi relawan?</summary><p data-i18n="a4">Isi <a href="relawan/">formulir relawan</a> di situs ini dan pilih divisi yang Anda minati. Tim IBUK akan menghubungi Anda lewat WhatsApp untuk sesi perkenalan.</p></details>
-      <details><summary data-i18n="q5">Bagaimana cara masuk grup WhatsApp IBUK?</summary><p data-i18n="a5">Isi <a href="gabung/">formulir anggota</a>. Setelah tim Membership memverifikasi pendaftaran Anda, tautan grup muncul di halaman anggota.</p></details>
-      <details><summary data-i18n="q6">Siapa yang bisa menulis di Cerita IBUK?</summary><p data-i18n="a6">Semua anggota. Cerita dari anggota yang sudah diverifikasi langsung terbit, sedangkan cerita lain ditinjau dulu oleh tim IBUK. Siapa pun bisa membaca tanpa perlu masuk.</p></details>
-      <details><summary data-i18n="q7">Bagaimana data saya digunakan?</summary><p data-i18n="a7">Rinciannya kami jelaskan di halaman <a href="privasi/">Privasi</a>.</p></details>
-    </div>
-  </div>
-</section>
 </main>
-
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div>
-      <a href="#top" class="brand" style="padding:0;margin-bottom:24px" aria-label="IBUK"><span class="brand-mark"><img src="assets/logo.png" alt=""></span><span class="brand-word">IBUK<small>Ibu Berdaya di UK</small></span></a>
-      <h2 class="h2" data-i18n="foot.h">Ibu berdaya, keluarga bahagia.</h2>
-      <p data-i18n="foot.p">Komunitas ibu-ibu Indonesia di Inggris Raya untuk terhubung, belajar, dan bertumbuh bersama.</p>
-    </div>
-    <nav aria-label="Footer">
-      <h4 data-i18n="foot.explore">Jelajahi</h4>
-      <a href="cerita/" data-i18n="nav.stories">Cerita</a>
-      <a href="#about" data-i18n="nav.about">Tentang</a>
-      <a href="#programs" data-i18n="nav.programs">Program</a>
-      <a href="#events" data-i18n="nav.events">Acara</a>
-      <a href="#team" data-i18n="nav.team">Tim</a>
-      <a href="#links" data-i18n="lk.eyebrow">Layanan</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <nav aria-label="Kontak">
-      <h4 data-i18n="foot.contact">Terhubung</h4>
-      <a href="https://www.instagram.com/ibuberdaya.uk/" target="_blank" rel="noopener">Instagram @ibuberdaya.uk</a>
-      <a href="gabung/" data-i18n="cta.join">Gabung komunitas</a>
-      <a href="relawan/" data-i18n="cta.volunteer">Daftar jadi relawan</a>
-      <a href="rsvp/" data-i18n="ev.rsvp">RSVP Year-End Gathering</a>
-      <a href="buku/" data-i18n="lk.book2">Buku Rumah di Rantau</a>
-      <a href="#momcast" data-cast-open>Mom Cast</a>
-      <a href="#stirring-in-joy" data-i18n="sij.f">Stirring in Joy · pesan makanan</a>
-      <a href="masuk/" class="acct-link" data-i18n="foot.login">Masuk anggota</a>
-      <a href="privasi/" data-i18n="foot.privacy">Privasi</a>
-    </nav>
-  </div>
-  <div class="wrap foot-bot">
-    <span>© <span id="yr">2026</span> IBUK · Komunitas Ibu Berdaya di UK</span>
-    <span data-i18n="foot.made">Dibuat dengan <span class="heart">♥</span> untuk ibu Indonesia di UK</span>
-  </div>
-</footer>
-
-<a href="#stirring-in-joy" class="sij-tab" aria-label="Stirring in Joy: pesan makanan (khusus London)"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h32v6a12 12 0 0 1-12 12h-8A12 12 0 0 1 8 28z"/><path d="M4 22h40"/><path d="M30 6l-8 16"/></g></svg><span>Stirring in Joy</span></a>
 
 <script src="app/ibuk.js"></script>
 <script src="app.js"></script>

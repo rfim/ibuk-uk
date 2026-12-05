@@ -11,7 +11,9 @@ body.app .util-pill, body.app .nav-pill { background: rgba(251,243,223,.06); box
 .nav-pill .nd.on, .nav-pill .nd.on:hover, .nav-pill .nd.on:focus-within { background: var(--gold); }
 .nav-pill .nd.on > a.nl, .nav-pill .nd.on > a.nl[aria-current="page"] { background: none; color: #1d2a21; font-weight: 600; }
 .nav-pill .nd.on .wm-s, .nav-pill .nd.on .wm-w, .nav-pill .nd.on .nd-t { color: #1d2a21; }
-@media (max-width: 860px) { .nav-pill .nd.on .nd-t { background: rgba(29,42,33,.12); } .nav-pill .nd.on .sub { margin-top: 0; padding-bottom: 6px; border-left-color: rgba(29,42,33,.25); } .nav-pill .nd.on .sub a { color: #1d2a21; } .nav-pill .nd.on .sub a[aria-current="page"] { color: #1d2a21; text-decoration: underline; } }
+.nav-pill a.nl.on { background: var(--gold); color: #1d2a21; font-weight: 600; }
+/* in the phone menu only the label row lights up; the list under it keeps the menu's own colours */
+@media (max-width: 860px) { .nav-pill .nd.on, .nav-pill .nd.on:hover, .nav-pill .nd.on:focus-within { background: none; } .nav-pill .nd.on > a.nl, .nav-pill .nd.on > a.nl[aria-current="page"] { background: var(--gold); } .nav-pill .nd.on .nd-t { color: rgba(251,243,223,.72); } }
 @media (max-width: 860px) { body.app .nav-pill { background: rgba(18,52,31,.98); box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); } }
 
 .app-main { flex: 1; padding: 34px 0 80px; }
@@ -143,3 +145,34 @@ details.priv { border: 1px solid var(--line); border-radius: 14px; padding: 12px
 
 /* the hidden attribute always wins over a class that sets display */
 [hidden] { display: none !important; }
+
+/* footer links (every page) */
+.app-foot .af-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.app-foot a { text-decoration: none; }
+.app-foot a:hover { color: var(--gold-l); }
+.app-foot .af-sij { color: rgba(251,243,223,.6); }
+body.home .app-foot { padding: 14px 0; font-size: 12.5px; }
+@media (max-width: 640px) { body.home .app-foot { padding: 10px 0; } body.home .app-foot .wrap { justify-content: center; text-align: center; gap: 2px; } body.home .app-foot .wrap > span:first-child { display: none; } body.home .app-foot .af-links { justify-content: center; gap: 2px 14px; } }
+
+/* buku: the book itself leads the page. The cover image carries the same green as the panel (#205035). */
+.bk-hero { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 22px 46px; align-items: center; padding: 40px 46px 26px; margin-bottom: 22px; border-radius: 28px; background: #205035; color: var(--cream); }
+.bk-art img { display: block; width: 100%; max-width: 270px; height: auto; margin: 0 auto; transform: rotate(-3deg); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.bk-hero:hover .bk-art img { transform: rotate(0deg) scale(1.02); }
+.bk-copy .chip { background: var(--gold); color: #1d2a21; }
+.bk-copy .eyebrow { color: rgba(251,243,223,.7); margin: 16px 0 8px; }
+.bk-copy h1 { font: 400 clamp(2.2rem, 5vw, 3.4rem)/1.04 var(--display); margin: 0 0 12px; color: var(--cream); }
+.bk-copy h1 .script { color: var(--gold); font-size: 1.2em; }
+.bk-sub { margin: 0 0 10px; font: 400 1.12rem/1.35 var(--display); color: var(--gold-l); }
+.bk-lead { margin: 0 0 16px; max-width: 34em; font-size: 15px; color: rgba(251,243,223,.85); }
+.bk-hero .price { margin: 0 0 18px; color: var(--cream); }
+.bk-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.bk-link { color: var(--gold-l); font-weight: 600; font-size: 14.5px; text-underline-offset: 4px; }
+.bk-means { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; text-wrap: balance; gap: 8px 22px; margin: 6px 0 0; padding: 16px 0 0; list-style: none; border-top: 1px solid rgba(251,243,223,.14); font: 700 1.3rem/1.15 var(--script); color: rgba(251,243,223,.92); }
+.bk-facts ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
+.bk-facts li { display: flex; gap: 10px; }
+@media (max-width: 720px) {
+  .bk-hero { grid-template-columns: 1fr; gap: 18px; padding: 26px 22px 20px; border-radius: 24px; }
+  .bk-art img { max-width: 190px; }
+  .bk-hero .price small { display: block; margin-top: 2px; }
+  .bk-means { grid-template-columns: 1fr 1fr; font-size: 1.15rem; gap: 8px 16px; }
+}

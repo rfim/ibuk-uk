@@ -95,17 +95,29 @@
   async function buku() {
     app.innerHTML = `<div class="wrap"><div class="narrow"><div class="skel"></div><div class="skel"></div></div></div>`;
     const [[bk], prof, user] = await Promise.all([api("/books?select=*&slug=eq.rumah-di-rantau"), profile().catch(() => null), session()]);
-    app.innerHTML = `<div class="wrap"><div class="narrow">
-      ${head("Pre-order buku", `Rumah di <span class="script">Rantau</span>`, esc(bk.subtitle) + ". Kumpulan kisah para ibu Indonesia tentang merantau, menjalani berbagai peran, dan terus bertumbuh.")}
-      <div class="hero-card book">
-        <span class="chip">IBUK × SAGA</span>
-        <p class="price" style="margin:12px 0 10px">${rupiah(bk.price_idr)} <small>per eksemplar</small></p>
-        <ul><li><span>📦</span><span>Harga belum termasuk ongkos kirim</span></li><li><span>🚚</span><span>Dikirim dari ${esc(bk.ships_from)}</span></li><li><span>🇮🇩</span><span>Saat ini hanya ke alamat di Indonesia. Untuk ke UK, silakan diatur secara pribadi.</span></li><li><span>🖨️</span><span>Dicetak sesuai jumlah pesanan selama masa pre-order</span></li></ul>
+    /* the cover and the four notes on it come from IBUK's own cover-reveal post */
+    app.innerHTML = `<div class="wrap">
+      <section class="bk-hero mid" aria-labelledby="bk-h">
+        <div class="bk-art"><img src="${ROOT}assets/buku/sampul.jpg" width="324" height="506" alt="Sampul buku Rumah di Rantau: sebuah keluarga duduk bersama di sofa, memandang jendela yang memperlihatkan Indonesia dan Inggris"></div>
+        <div class="bk-copy">
+          <span class="chip">IBUK × SAGA</span>
+          <p class="eyebrow">Pre-order buku</p>
+          <h1 id="bk-h">Rumah di <span class="script">Rantau</span></h1>
+          <p class="bk-sub">${esc(bk.subtitle)}</p>
+          <p class="bk-lead">Kumpulan kisah para ibu Indonesia tentang merantau, menjalani berbagai peran, dan terus bertumbuh.</p>
+          <p class="price">${rupiah(bk.price_idr)} <small>per eksemplar, belum termasuk ongkos kirim</small></p>
+          <div class="bk-cta">${bk.preorder_open ? `<a class="btn gold" href="#pesan">Pesan sekarang</a>` : ""}<a class="bk-link" href="${ROOT}cerita/?topik=buku">Baca cuplikan cerita</a></div>
+        </div>
+        <ul class="bk-means" aria-label="Makna sampul"><li>Rumah yang melampaui tempat</li><li>Dua negeri, satu perjalanan</li><li>Bertumbuh sebagai IBUK</li><li>Keluarga sebagai tempat pulang</li></ul>
+      </section>
+      <div class="narrow">
+      <div class="card bk-facts" style="margin-bottom:16px"><h3>Sebelum memesan</h3>
+        <ul><li><span>🚚</span><span>Dikirim dari ${esc(bk.ships_from)}</span></li><li><span>🇮🇩</span><span>Saat ini hanya ke alamat di Indonesia. Untuk ke UK, silakan diatur secara pribadi.</span></li><li><span>🖨️</span><span>Dicetak sesuai jumlah pesanan selama masa pre-order</span></li></ul>
       </div>
       <div class="card" style="margin-bottom:16px"><h3>Alur pemesanan</h3>
         <ol class="tl" style="margin-top:10px"><li class="on"><b>Isi formulir ini</b><small>dengan data lengkap dan benar</small></li><li><b>Tim menghitung ongkos kirim</b><small>dari jumlah buku dan alamat tujuan</small></li><li><b>Rincian & cara bayar dikirim</b><small>lewat WhatsApp atau email</small></li><li><b>Pesanan dikonfirmasi</b><small>setelah pembayaran diterima</small></li></ol>
         <p class="small muted" style="margin:0">Penasaran isinya? <a href="${ROOT}cerita/?topik=buku">Baca cuplikan cerita para penulis</a>.</p></div>
-      ${bk.preorder_open ? `<form class="card f" novalidate>
+      ${bk.preorder_open ? `<form class="card f" id="pesan" novalidate>
         <h2>Data pemesan</h2>
         ${F("buyer_name", "Nama lengkap pemesan", inp("buyer_name", "text", `autocomplete="name" maxlength="120" value="${esc(prof?.name || user?.name || "")}"`), { req: 1 })}
         <div class="grid2">
