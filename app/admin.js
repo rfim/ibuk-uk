@@ -6,7 +6,6 @@
 (() => {
   const { esc, api, session, roles, toast, initials, ago, fmtDate, fmtTime, rupiah, ROOT } = IBUK;
   const app = document.getElementById("app");
-  IBUK.shell("admin");
   const enc = encodeURIComponent;
   const first = n => String(n || "Ibu").trim().split(/\s+/)[0];
   const chip = (c, l) => `<span class="chip ${c}">${esc(l)}</span>`;
@@ -49,10 +48,13 @@
     const rl = await roles();
     const has = r => !r || rl.includes("super_admin") || rl.includes(r);
     if (!rl.length) {
+      IBUK.shell("admin");
       app.innerHTML = `<div class="wrap"><div class="narrow"><div class="page-head"><p class="eyebrow">Ruang kerja relawan</p><h1>Belum ada akses</h1><p>Halaman ini untuk tim relawan IBUK. Minta Core team menambahkan peran ke akun ${esc(user.email)}.</p></div><a class="btn ghost" href="${ROOT}anggota/">Ke halaman anggota</a></div></div>`;
       return;
     }
-    app.innerHTML = `<div class="wrap"><div class="skel"></div><div class="skel"></div></div>`;
+    document.body.classList.add("app", "bo-on");
+    app.className = "";
+    app.innerHTML = `<div class="wrap" style="padding-top:40px"><div class="skel"></div><div class="skel"></div></div>`;
 
     /* ---------- data: everything this account may see, loaded once ---------- */
     const D = {}, ERR = {};
@@ -85,13 +87,34 @@
     };
     const S = { sec: null, q: "", filter: {}, open: new Set(), flash: "", event: null };
 
-    app.innerHTML = `<div class="wrap bo">
-      <aside class="bo-side">
-        <div class="bo-me"><span class="av">${esc(initials(user.name || user.email))}</span><div><b>${esc(user.name || "Relawan IBUK")}</b><small>${rl.map(r => esc(ROLE[r] ? ROLE[r][0] : r)).join(" · ")}</small></div></div>
-        <nav class="bo-nav" aria-label="Bagian ruang kerja">${sections.map(([k, l]) => `<a href="#${k}" data-k="${k}">${ICON[k]}<span>${l}</span><i class="bo-n" hidden></i></a>`).join("")}</nav>
-        <a class="bo-back" href="${ROOT}anggota/">← Halaman anggota</a>
+    /* the left menu, in groups; a section's status lists are its sub menu */
+    const MENU = [[null, ["ringkasan"]], ["Komunitas", ["anggota", "relawan", "tautan"]], ["Cerita & buku", ["cerita", "buku"]], ["Acara", ["acara"]], ["Pengaturan", ["peran"]]];
+    const LABEL = Object.fromEntries(sections.map(s => [s[0], s[1]]));
+    const dark = () => document.documentElement.dataset.mode === "dark";
+    app.innerHTML = `<div class="bo-app">
+      <header class="bo-bar"><button type="button" class="bo-burger" aria-label="Buka menu" aria-expanded="false" aria-controls="bo-side"><span></span><span></span><span></span></button><b id="bo-here">Ruang kerja</b><span class="brand-mark"><img src="${ROOT}assets/mark.png" alt=""></span></header>
+      <div class="bo-scrim"></div>
+      <aside class="bo-side" id="bo-side">
+        <a class="bo-brand" href="#ringkasan"><span class="brand-mark"><img src="${ROOT}assets/mark.png" alt=""></span><span><b>IBUK</b><small>Ruang kerja relawan</small></span></a>
+        <nav class="bo-nav" aria-label="Menu ruang kerja"></nav>
+        <div class="bo-foot">
+          <div class="bo-me"><span class="av">${esc(initials(user.name || user.email))}</span><div><b>${esc(user.name || "Relawan IBUK")}</b><small>${rl.map(r => esc(ROLE[r] ? ROLE[r][0] : r)).join(" · ")}</small></div></div>
+          <div class="bo-links"><a href="${ROOT}">Lihat situs ↗</a><a href="${ROOT}anggota/">Halaman anggota</a><button type="button" id="bo-mode">${dark() ? "Mode terang" : "Mode gelap"}</button><button type="button" id="bo-out">Keluar</button></div>
+        </div>
       </aside>
-      <section class="bo-main" id="pane"></section></div>`;
+      <section class="bo-main bo" id="pane"></section></div>`;
+    const shellEl = app.querySelector(".bo-app"), nav = app.querySelector(".bo-nav"), burger = app.querySelector(".bo-burger");
+    const drawer = on => { shellEl.classList.toggle("open", on); burger.setAttribute("aria-expanded", String(on)); burger.setAttribute("aria-label", on ? "Tutup menu" : "Buka menu"); };
+    burger.addEventListener("click", () => drawer(!shellEl.classList.contains("open")));
+    app.querySelector(".bo-scrim").addEventListener("click", () => drawer(false));
+    addEventListener("keydown", e => { if (e.key === "Escape") drawer(false); });
+    nav.addEventListener("click", e => { if (e.target.closest("a")) drawer(false); });
+    app.querySelector("#bo-mode").addEventListener("click", e => {
+      const r = document.documentElement; r.dataset.mode = dark() ? "light" : "dark";
+      try { localStorage.setItem("ibuk-mode", r.dataset.mode); } catch (err) {}
+      e.currentTarget.textContent = dark() ? "Mode terang" : "Mode gelap";
+    });
+    app.querySelector("#bo-out").addEventListener("click", async () => { await IBUK.signOut(); location.href = ROOT; });
     const pane = app.querySelector("#pane");
 
     /* ---------- building blocks ---------- */
@@ -100,7 +123,15 @@
     const search = ph => `<label class="bo-search">${SEARCH}<input type="search" id="q" placeholder="${ph}" aria-label="${ph}" value="${esc(S.q)}" autocomplete="off"></label>`;
     const CSV = `<button type="button" class="btn sm ghost" data-act="csv">Unduh CSV</button>`;
     const LIST = `<div id="list"></div>`;
-    const filt = (k, opts) => `<div class="bo-filters" role="group" aria-label="Saring daftar">${opts.map(([v, l, n]) => `<button type="button" class="tchip" data-f="${v}" aria-pressed="${S.filter[k] === v}">${l}<i>${n}</i></button>`).join("")}</div>`;
+    const cnt = (a, col) => v => a.filter(x => x[col] === v).length;
+    const F = {
+      anggota: () => { const n = cnt(D.profiles, "member_status"); return [["pending", "Menunggu", n("pending")], ["verified", "Terverifikasi", n("verified")], ["rejected", "Belum diterima", n("rejected")], ["all", "Semua", D.profiles.length]]; },
+      relawan: () => { const n = cnt(D.vols, "status"); return [["new", "Baru", n("new")], ["reviewing", "Ditinjau", n("reviewing")], ["accepted", "Diterima", n("accepted")], ["not_now", "Belum saat ini", n("not_now")], ["all", "Semua", D.vols.length]]; },
+      cerita: () => { const n = cnt(D.stories, "status"); return [["pending", "Menunggu", n("pending")], ["published", "Terbit", n("published")], ["hidden", "Disembunyikan", n("hidden")], ["all", "Semua", D.stories.length]]; },
+      acara: () => { const ev = eventNow(), rs = ev ? D.rsvps.filter(r => r.event_id === ev.id) : [], n = cnt(rs, "attendance"); return [["all", "Semua", rs.length], ["in_person", "Hadir langsung", n("in_person")], ["online", "Online", n("online")], ["not_attending", "Belum bisa hadir", n("not_attending")]]; },
+      buku: () => { const n = cnt(D.orders, "status"); return [["new", "Perlu ongkir", n("new")], ["awaiting_payment", "Menunggu bayar", n("awaiting_payment")], ["paid", "Lunas", n("paid")], ["printing", "Dicetak", n("printing")], ["shipped", "Dikirim", n("shipped")], ["cancelled", "Batal", n("cancelled")], ["all", "Semua", D.orders.length]]; },
+    };
+    const filt = k => `<div class="bo-filters bo-fs" role="group" aria-label="Saring daftar">${F[k]().map(([v, l, n]) => `<a class="tchip" href="#${k}/${v}"${S.filter[k] === v ? ' aria-current="true"' : ""}>${l}<i>${n}</i></a>`).join("")}</div>`;
     const kpis = a => `<div class="kpis">${a.map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join("")}</div>`;
     const btn = (act, id, label, cls = "", extra = "") => `<button type="button" class="btn sm ${cls}" data-act="${act}" data-id="${esc(id)}" ${extra}>${label}</button>`;
     const dl = pairs => { const p = pairs.filter(([, v]) => v != null && v !== ""); return p.length ? `<dl class="bo-dl">${p.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""; };
@@ -118,7 +149,7 @@
     function rows(items, fn, k) {
       if (!items.length) {
         const waiting = QUEUE[k] && S.filter[k] === QUEUE[k][0];
-        return `<div class="bo-empty">${S.q ? `Tidak ada hasil untuk “${esc(S.q)}”.` : waiting ? `<b>Semua beres.</b> Tidak ada yang menunggu di sini.` : "Belum ada data di daftar ini."}${!S.q && S.filter[k] && S.filter[k] !== "all" ? `<br><button type="button" class="linkbtn" data-f="all">Lihat semua</button>` : ""}</div>`;
+        return `<div class="bo-empty">${S.q ? `Tidak ada hasil untuk “${esc(S.q)}”.` : waiting ? `<b>Semua beres.</b> Tidak ada yang menunggu di sini.` : "Belum ada data di daftar ini."}${!S.q && S.filter[k] && S.filter[k] !== "all" ? `<br><a class="linkbtn" href="#${k}/all">Lihat semua</a>` : ""}</div>`;
       }
       return `<div class="bo-list">${items.slice(0, 300).map(fn).join("")}</div>${items.length > 300 ? `<p class="muted small" style="margin-top:10px">Menampilkan 300 dari ${items.length}. Gunakan pencarian untuk mempersempit.</p>` : ""}`;
     }
@@ -225,25 +256,25 @@
         const totals = [has("membership") && [count(D.profiles, p => p.member_status === "verified"), "Anggota terverifikasi"], has("membership") && [count(D.vols, v => v.status === "accepted"), "Relawan diterima"],
           has("stories") && [count(D.stories, s => s.status === "published"), "Cerita anggota terbit"], has("content") && [sum(D.orders.filter(o => o.status !== "cancelled"), o => o.qty), "Buku dipesan"]].filter(Boolean);
         return { title: `Halo, ${esc(first(user.name))}`, sub: waiting ? `Ada ${waiting} hal yang menunggu tim.` : "Tidak ada yang menunggu. Terima kasih sudah menjaga komunitas.",
-          body: (tasks.length ? `<h2 class="bo-h">Perlu ditindak</h2><div class="bo-tasks">${tasks.map(t => `<a class="bo-task${t.n ? " hot" : ""}" href="#${t.k}" data-f="${t.n ? t.f : "all"}"><b>${t.n}</b><span>${t.label}</span><small>${t.n ? t.hint : "Semua beres."}</small><em>${t.n ? "Kerjakan" : "Lihat daftar"} →</em></a>`).join("")}</div>` : "")
+          body: (tasks.length ? `<h2 class="bo-h">Perlu ditindak</h2><div class="bo-tasks">${tasks.map(t => `<a class="bo-task${t.n ? " hot" : ""}" href="#${t.k}/${t.n ? t.f : "all"}"><b>${t.n}</b><span>${t.label}</span><small>${t.n ? t.hint : "Semua beres."}</small><em>${t.n ? "Kerjakan" : "Lihat daftar"} →</em></a>`).join("")}</div>` : "")
             + (ev ? `<h2 class="bo-h">Acara berikutnya</h2><a class="bo-event" href="#acara"><div><b>${esc(ev.title)}</b><small>${fmtDate(ev.starts_at)} · ${fmtTime(ev.starts_at)}${ev.venue ? " · " + esc(ev.venue) : ""}</small></div><dl><div><dt>${sum(ip, r => r.party_size)}</dt><dd>orang hadir langsung</dd></div><div><dt>${count(rs, r => r.attendance === "online")}</dt><dd>hadir online</dd></div><div><dt>${count(rs, r => r.potluck)}</dt><dd>membawa potluck</dd></div></dl></a>` : "")
             + (totals.length ? `<h2 class="bo-h">Sejauh ini</h2>${kpis(totals)}` : "")
-            + (feed.length ? `<h2 class="bo-h">Terbaru</h2><ul class="bo-feed">${feed.map(([t, n, what, k]) => `<li><a href="#${k}" data-f="all"><b>${esc(n)}</b> ${what}<time>${ago(t)}</time></a></li>`).join("")}</ul>` : "") };
+            + (feed.length ? `<h2 class="bo-h">Terbaru</h2><ul class="bo-feed">${feed.map(([t, n, what, k]) => `<li><a href="#${k}/all"><b>${esc(n)}</b> ${what}<time>${ago(t)}</time></a></li>`).join("")}</ul>` : "") };
       },
       anggota() {
         const n = s => count(D.profiles, p => p.member_status === s);
         return { title: "Anggota", sub: "Verifikasi pendaftar baru, lalu sapa mereka lewat WhatsApp.", tools: search("Cari nama, email, atau kota") + CSV,
-          body: filt("anggota", [["pending", "Menunggu", n("pending")], ["verified", "Terverifikasi", n("verified")], ["rejected", "Belum diterima", n("rejected")], ["all", "Semua", D.profiles.length]]) + LIST };
+          body: filt("anggota") + LIST };
       },
       relawan() {
         const n = s => count(D.vols, v => v.status === s);
         return { title: "Relawan", sub: "Tinjau pendaftar relawan dan tempatkan di divisi.", tools: search("Cari nama, kota, atau divisi") + CSV,
-          body: filt("relawan", [["new", "Baru", n("new")], ["reviewing", "Ditinjau", n("reviewing")], ["accepted", "Diterima", n("accepted")], ["not_now", "Belum saat ini", n("not_now")], ["all", "Semua", D.vols.length]]) + LIST };
+          body: filt("relawan") + LIST };
       },
       cerita() {
         const n = s => count(D.stories, x => x.status === s);
         return { title: "Cerita", sub: "Cerita dari anggota tampil di Cerita IBUK setelah diterbitkan.", tools: search("Cari penulis atau isi cerita") + `<a class="btn sm ghost" href="${ROOT}cerita/">Lihat Cerita IBUK</a>`,
-          body: filt("cerita", [["pending", "Menunggu", n("pending")], ["published", "Terbit", n("published")], ["hidden", "Disembunyikan", n("hidden")], ["all", "Semua", D.stories.length]]) + LIST };
+          body: filt("cerita") + LIST };
       },
       acara() {
         const ev = eventNow();
@@ -254,37 +285,48 @@
             + `<div class="bo-evhead"><b>${esc(ev.title)}</b><small>${fmtDate(ev.starts_at)} · ${fmtTime(ev.starts_at)}${ev.venue ? " · " + esc(ev.venue) : ""}</small>${chip(ev.rsvp_open ? "green" : "", ev.rsvp_open ? "RSVP dibuka" : "RSVP ditutup")}</div>`
             + kpis([[sum(ip, r => r.party_size), "Orang hadir langsung"], [ip.length, "Keluarga hadir langsung"], [n("online"), "Hadir online"], [`${count(ip, r => r.checked_in_at)}/${ip.length}`, "Sudah check-in"]])
             + (pot.length ? `<details class="bo-pot"><summary>Daftar potluck (${pot.length})</summary><ul>${pot.map(r => `<li><b>${esc(r.potluck)}</b> · ${esc(r.full_name)}</li>`).join("")}</ul></details>` : "")
-            + filt("acara", [["in_person", "Hadir langsung", n("in_person")], ["online", "Online", n("online")], ["not_attending", "Belum bisa hadir", n("not_attending")], ["all", "Semua", rs.length]]) + LIST };
+            + filt("acara") + LIST };
       },
       buku() {
         const n = s => count(D.orders, o => o.status === s), live = D.orders.filter(o => o.status !== "cancelled"), paid = D.orders.filter(o => ["paid", "printing", "shipped"].includes(o.status));
         return { title: "Pesanan buku", sub: "Rumah di Rantau: dari hitung ongkir sampai buku dikirim.", tools: search("Cari ref, nama, atau alamat") + CSV,
           body: kpis([[live.length, "Pesanan"], [sum(live, o => o.qty), "Eksemplar"], [sum(paid, o => o.qty), "Eksemplar lunas"], [rupiah(sum(paid, total)), "Dana masuk"]])
-            + filt("buku", [["new", "Perlu ongkir", n("new")], ["awaiting_payment", "Menunggu bayar", n("awaiting_payment")], ["paid", "Lunas", n("paid")], ["printing", "Dicetak", n("printing")], ["shipped", "Dikirim", n("shipped")], ["cancelled", "Batal", n("cancelled")], ["all", "Semua", D.orders.length]]) + LIST };
+            + filt("buku") + LIST };
       },
       tautan: () => ({ title: "Grup WhatsApp", sub: "Tautan ini hanya tampil untuk anggota terverifikasi, di halaman anggota mereka.", body: LIST }),
       peran: () => ({ title: "Tim & peran", sub: "Siapa saja yang bisa membuka ruang kerja ini, dan bagian mana.", body: LIST }),
     };
 
     /* ---------- render ---------- */
-    function badges() {
-      app.querySelectorAll(".bo-nav a").forEach(a => {
-        const q = QUEUE[a.dataset.k], n = q ? q[1]() : 0, b = a.querySelector(".bo-n");
-        b.hidden = !n; b.textContent = n; if (n) b.setAttribute("aria-label", `${n} menunggu`);
-        if (a.dataset.k === S.sec) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-      });
+    const CHEV = `<svg class="bo-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
+    function renderNav() {
+      nav.innerHTML = MENU.map(([g, keys]) => {
+        const its = keys.filter(k => LABEL[k]); if (!its.length) return "";
+        return `${g ? `<p class="bo-g">${g}</p>` : ""}<ul>${its.map(k => {
+          const cur = S.sec === k, n = QUEUE[k] ? QUEUE[k][1]() : 0;
+          return `<li${cur ? ' class="on"' : ""}><a class="bo-l" href="#${k}"${cur ? ' aria-current="page"' : ""}>${ICON[k]}<span>${LABEL[k]}</span>${n ? `<i class="bo-n" aria-label="${n} menunggu">${n}</i>` : ""}${F[k] ? CHEV : ""}</a>
+            ${F[k] && cur ? `<ul class="bo-sub">${F[k]().map(([v, l, c]) => `<li><a href="#${k}/${v}"${S.filter[k] === v ? ' aria-current="true"' : ""}><span>${l}</span><i>${c}</i></a></li>`).join("")}</ul>` : ""}</li>`;
+        }).join("")}</ul>`;
+      }).join("");
     }
     function renderList() { const el = pane.querySelector("#list"); if (el && L[S.sec]) el.innerHTML = (S.flash ? `<div class="note bo-flash">${S.flash}</div>` : "") + L[S.sec](); }
     function show(k) {
-      if (!sections.some(s => s[0] === k)) k = "ringkasan";
+      if (!LABEL[k]) k = "ringkasan";
       if (S.sec !== k) { S.q = ""; S.open.clear(); S.flash = ""; }
       S.sec = k;
       if (!S.filter[k]) S.filter[k] = QUEUE[k] && QUEUE[k][1]() ? QUEUE[k][0] : "all";
-      badges();
       const v = V[k](), errs = (NEEDS[k] || []).map(x => ERR[x]).filter(Boolean);
-      pane.innerHTML = `<header class="bo-top"><div><h1>${v.title}</h1><p>${v.sub}</p></div>${v.tools ? `<div class="bo-tools">${v.tools}</div>` : ""}</header>${errs.length ? `<p class="note bad">Sebagian data gagal dimuat: ${esc(errs[0])}</p>` : ""}${v.body}`;
+      const here = F[k] && (F[k]().find(o => o[0] === S.filter[k]) || [])[1];
+      renderNav();
+      app.querySelector("#bo-here").textContent = LABEL[k];
+      pane.innerHTML = `<header class="bo-top"><div><h1>${v.title}${here ? ` <span class="bo-crumb">${here}</span>` : ""}</h1><p>${v.sub}</p></div>${v.tools ? `<div class="bo-tools">${v.tools}</div>` : ""}</header>${errs.length ? `<p class="note bad">Sebagian data gagal dimuat: ${esc(errs[0])}</p>` : ""}${v.body}`;
       renderList();
-      const cur = app.querySelector('.bo-nav a[aria-current="page"]'); if (cur && cur.scrollIntoView && matchMedia("(max-width: 900px)").matches) cur.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+    /* #section or #section/status */
+    function route() {
+      const [k, f] = location.hash.slice(1).split("/");
+      if (f && F[k] && F[k]().some(o => o[0] === f)) S.filter[k] = f;
+      show(k);
     }
 
     function download(name, heads, body) {
@@ -327,8 +369,6 @@
     async function grant(id, role) { await api("/member_roles", { method: "POST", body: { user_id: id, role } }); D.grants.push({ user_id: id, role, granted_at: new Date().toISOString() }); }
 
     pane.addEventListener("click", async e => {
-      const f = e.target.closest("[data-f]");
-      if (f) { const k = f.matches("a") ? f.getAttribute("href").slice(1) : S.sec; S.filter[k] = f.dataset.f; if (!f.matches("a")) { S.flash = ""; show(S.sec); } return; }
       const ev = e.target.closest("[data-ev]"); if (ev) { S.event = +ev.dataset.ev; show("acara"); return; }
       const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
       b.disabled = true;
@@ -357,8 +397,8 @@
         } else if (f.id === "addrole") { await grant(f.elements.user.value, f.elements.role.value); toast("Akses diberikan"); show(S.sec); }
       } catch (err) { toast(err.message); } finally { b.disabled = false; }
     });
-    addEventListener("hashchange", () => show(location.hash.slice(1)));
-    show(location.hash.slice(1));
+    addEventListener("hashchange", () => { S.flash = ""; route(); scrollTo(0, 0); });
+    route();
   }
 
   main().catch(e => { app.innerHTML = `<div class="wrap"><div class="narrow"><p class="note bad">Halaman gagal dimuat: ${esc(e.message)}. <button class="linkbtn" onclick="location.reload()">Coba lagi</button></p></div></div>`; });
