@@ -1,4 +1,4 @@
-/* Cerita IBUK (microblog) and halaman anggota. The backoffice lives in admin.js. */
+/* Cerita IBUK (microblog). The member area lives in member.js, the backoffice in admin.js. */
 (() => {
   const { esc, api, session, profile, roles, toast, avatar, ago, fmtDate, rupiah, ROOT } = IBUK;
   const page = document.body.dataset.page;
@@ -134,45 +134,5 @@
     load();
   }
 
-  /* ============================ ANGGOTA ============================ */
-  const ST = { pending: ["gold", "Menunggu verifikasi"], verified: ["green", "Anggota terverifikasi"], rejected: ["rose", "Belum dapat diterima"] };
-  const VOL = { new: ["gold", "Baru masuk"], reviewing: ["gold", "Ditinjau"], accepted: ["green", "Diterima"], not_now: ["", "Belum saat ini"] };
-  const ORD = { new: ["gold", "Menunggu rincian"], awaiting_payment: ["gold", "Menunggu pembayaran"], paid: ["green", "Lunas"], printing: ["green", "Dicetak"], shipped: ["green", "Dikirim"], cancelled: ["rose", "Dibatalkan"] };
-  const ATT = { in_person: "Hadir langsung", online: "Hadir online", not_attending: "Belum bisa hadir" };
-  const chip = ([c, l]) => `<span class="chip ${c}">${l}</span>`;
-  async function anggota() {
-    const user = await session();
-    if (!user) return location.replace(ROOT + "masuk/?next=anggota");
-    app.innerHTML = `<div class="wrap"><div class="mid"><div class="skel"></div><div class="skel"></div></div></div>`;
-    const uid = enc(user.id);
-    const [prof, links, rs, vol, ord, st, rl] = await Promise.all([
-      profile(), api("/member_links?select=*&order=sort").catch(() => []),
-      api(`/rsvps?select=*,events(title,starts_at,slug)&user_id=eq.${uid}&order=created_at.desc`), api(`/volunteer_applications?select=*&user_id=eq.${uid}&order=created_at.desc`),
-      api(`/book_orders?select=*&user_id=eq.${uid}&order=created_at.desc`), api(`/stories_feed?select=*&author_id=eq.${uid}&order=created_at.desc`), roles(),
-    ]);
-    const row = (t, s, right) => `<div class="list-row"><div class="grow"><b>${t}</b><small>${s}</small></div>${right}</div>`;
-    const empty = (t, href, cta) => `<p class="muted small" style="margin:6px 0 12px">${t}</p><a class="btn sm ghost" href="${ROOT}${href}">${cta}</a>`;
-    app.innerHTML = `<div class="wrap"><div class="mid">
-      <div class="hero-card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-        <div style="flex:1;min-width:200px"><span class="chip">${prof ? ST[prof.member_status][1] : "Belum mendaftar"}</span><h2 style="margin-bottom:4px">Halo, ${esc((prof?.name || user.name || "Ibu").split(" ")[0])}</h2><span style="opacity:.8;font-size:14px">${esc(user.email)}${prof?.uk_city ? " · " + esc(prof.uk_city) : ""}</span></div>
-        ${rl.length ? `<a class="btn gold sm" href="${ROOT}admin/">Buka ruang kerja</a>` : ""}<button class="btn sm ghost" id="out" style="color:var(--cream);border-color:rgba(251,243,223,.4)">Keluar</button>
-      </div>
-      ${!prof ? `<div class="card"><h2>Lengkapi pendaftaran anggota</h2><p class="muted">Isi formulir singkat untuk bergabung dengan komunitas dan grup WhatsApp IBUK.</p><a class="btn gold" href="${ROOT}gabung/">Mulai (5 menit)</a></div>` : ""}
-      <div class="grid2" style="align-items:start;margin-top:16px">
-        <div>
-          <div class="card"><h2>Komunitas WhatsApp</h2>${!prof ? `<p class="muted small">Tersedia setelah mendaftar.</p>` : prof.member_status !== "verified" ? `<p class="muted small" style="margin:6px 0 0">Tautan grup muncul di sini setelah tim Membership memverifikasi pendaftaran Ibu (biasanya 1–3 hari).</p>` : links.length ? `<div class="list">${links.map(l => row(esc(l.label), "Khusus anggota, mohon tidak dibagikan", `<a class="btn sm" href="${esc(l.url)}" target="_blank" rel="noopener">Buka grup</a>`)).join("")}</div>` : `<p class="muted small">Tautan grup akan segera ditambahkan tim Membership.</p>`}</div>
-          <div class="card"><h2>Acara saya</h2>${rs.length ? `<div class="list">${rs.map(r => row(esc(r.events.title), fmtDate(r.events.starts_at, { day: "numeric", month: "long", year: "numeric" }), `<span class="chip ${r.attendance === "not_attending" ? "" : "green"}">${ATT[r.attendance]}${r.attendance === "in_person" ? " · " + r.party_size : ""}</span>`)).join("")}</div>` : empty("Belum ada RSVP.", "rsvp/", "RSVP acara berikutnya")}</div>
-          <div class="card"><h2>Mom Cast</h2><p class="muted small" style="margin:6px 0 12px">Podcast IBUK, dari ibu untuk ibu.</p><a class="btn sm ghost" href="https://open.spotify.com/show/3X0q2swq9qjsobljjqjM91" target="_blank" rel="noopener">Dengarkan di Spotify ↗</a></div>
-        </div>
-        <div>
-          <div class="card"><h2>Cerita saya</h2>${st.length ? `<div class="list">${st.map(s => row(esc(s.title || s.body.slice(0, 60) + (s.body.length > 60 ? "…" : "")), `${ago(s.created_at)} · ${s.hug_count} peluk · ${s.reply_count} balasan`, `<span class="chip ${s.status === "published" ? "green" : "gold"}">${s.status === "published" ? "Terbit" : s.status === "pending" ? "Ditinjau" : "Disembunyikan"}</span>`)).join("")}</div><a class="btn sm ghost" style="margin-top:12px" href="${ROOT}cerita/">Tulis lagi</a>` : empty("Belum ada cerita. Setiap ibu punya cerita.", "cerita/", "Tulis cerita pertama")}</div>
-          <div class="card"><h2>Relawan</h2>${vol.length ? `<div class="list">${vol.map(v => row(v.divisions.map(esc).join(", "), "Dikirim " + ago(v.created_at), chip(VOL[v.status]))).join("")}</div>` : empty("Punya waktu dan semangat untuk berbagi?", "relawan/", "Daftar jadi relawan")}</div>
-          <div class="card"><h2>Pesanan buku</h2>${ord.length ? `<div class="list">${ord.map(o => row(`${esc(o.ref)} · ${o.qty} eksemplar`, `${rupiah(o.qty * o.unit_price_idr)}${o.shipping_idr != null ? " + ongkir " + rupiah(o.shipping_idr) : " + ongkir (dihitung tim)"}`, chip(ORD[o.status]))).join("")}</div>` : empty("Rumah di Rantau: kisah para ibu Indonesia di Inggris Raya.", "buku/", "Pesan buku")}</div>
-          <div class="card"><h2>Stirring Up Joy</h2><p class="muted small" style="margin:6px 0 12px">Khusus London · jumlah terbatas. Pemesanan lewat situs Stirring Up Joy sendiri.</p><a class="btn sm ghost" href="${IBUK.SIJ}" target="_blank" rel="noopener">Pesan makanan ↗</a></div>
-        </div>
-      </div></div></div>`;
-    app.querySelector("#out").addEventListener("click", async () => { await IBUK.signOut(); location.href = ROOT; });
-  }
-
-  ({ cerita, anggota })[page]().catch(e => { app.innerHTML = `<div class="wrap"><div class="narrow"><p class="note bad">Halaman gagal dimuat: ${esc(e.message)}. <button class="linkbtn" onclick="location.reload()">Coba lagi</button></p></div></div>`; });
+  cerita().catch(e => { app.innerHTML = `<div class="wrap"><div class="narrow"><p class="note bad">Halaman gagal dimuat: ${esc(e.message)}. <button class="linkbtn" onclick="location.reload()">Coba lagi</button></p></div></div>`; });
 })();

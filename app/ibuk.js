@@ -272,6 +272,41 @@ const IBUK = (() => {
     });
   }
 
+  /* ---------- workspace shell: the member area and the backoffice share it ----------
+     Instead of the public header, the menu runs down the left (a drawer behind a menu button on phones).
+     The page fills .bo-nav and #pane itself; this only builds the frame and its fixed controls. */
+  function side(app, { sub, home, user, who, links = "" }) {
+    document.body.classList.add("app", "bo-on");
+    app.className = "";
+    const dark = () => document.documentElement.dataset.mode === "dark";
+    const mark = `<span class="brand-mark"><img src="${ROOT}assets/mark.png" alt=""></span>`;
+    app.innerHTML = `<div class="bo-app">
+      <header class="bo-bar"><button type="button" class="bo-burger" aria-label="Buka menu" aria-expanded="false" aria-controls="bo-side"><span></span><span></span><span></span></button><b id="bo-here">${esc(sub)}</b>${mark}</header>
+      <div class="bo-scrim"></div>
+      <aside class="bo-side" id="bo-side">
+        <a class="bo-brand" href="#${home}">${mark}<span><b>IBUK</b><small>${esc(sub)}</small></span></a>
+        <nav class="bo-nav" aria-label="Menu"></nav>
+        <div class="bo-foot">
+          <div class="bo-me"><span class="av">${esc(initials(user.name || user.email))}</span><div><b>${esc(user.name || user.email || "Ibu")}</b><small>${esc(who)}</small></div></div>
+          <div class="bo-links"><a href="${ROOT}">Lihat situs ↗</a>${links}<button type="button" id="bo-mode">${dark() ? "Mode terang" : "Mode gelap"}</button><button type="button" id="bo-out">Keluar</button></div>
+        </div>
+      </aside>
+      <section class="bo-main bo" id="pane"></section></div>`;
+    const frame = app.querySelector(".bo-app"), nav = app.querySelector(".bo-nav"), burger = app.querySelector(".bo-burger"), here = app.querySelector("#bo-here");
+    const drawer = on => { frame.classList.toggle("open", on); burger.setAttribute("aria-expanded", String(on)); burger.setAttribute("aria-label", on ? "Tutup menu" : "Buka menu"); };
+    burger.addEventListener("click", () => drawer(!frame.classList.contains("open")));
+    app.querySelector(".bo-scrim").addEventListener("click", () => drawer(false));
+    addEventListener("keydown", e => { if (e.key === "Escape") drawer(false); });
+    nav.addEventListener("click", e => { if (e.target.closest("a")) drawer(false); });
+    app.querySelector("#bo-mode").addEventListener("click", e => {
+      const r = document.documentElement; r.dataset.mode = dark() ? "light" : "dark";
+      try { localStorage.setItem("ibuk-mode", r.dataset.mode); } catch (err) {}
+      e.currentTarget.textContent = dark() ? "Mode terang" : "Mode gelap";
+    });
+    app.querySelector("#bo-out").addEventListener("click", async () => { await signOut(); location.href = ROOT; });
+    return { nav, pane: app.querySelector("#pane"), here: t => { here.textContent = t; } };
+  }
+
   /* ---------- small form helpers ---------- */
   const val = (f, n) => (f.elements[n]?.value ?? "").trim();
   const checked = (f, n) => [...f.querySelectorAll(`[name="${n}"]:checked`)].map(i => i.value);
@@ -290,5 +325,5 @@ const IBUK = (() => {
   }
   const waOk = v => /^\+?[\d\s()-]{8,20}$/.test(v);
 
-  return { AUTH, API, ROOT, esc, initials, rupiah, fmtDate, fmtTime, ago, avatar, session, signUp, signIn, signOut, google, api, rpc, profile, roles, shell, bindNav, navEN, SIJ, toast, val, checked, bad, focusFirstBad, busy, waOk };
+  return { AUTH, API, ROOT, esc, initials, rupiah, fmtDate, fmtTime, ago, avatar, session, signUp, signIn, signOut, google, api, rpc, profile, roles, shell, side, bindNav, navEN, SIJ, toast, val, checked, bad, focusFirstBad, busy, waOk };
 })();

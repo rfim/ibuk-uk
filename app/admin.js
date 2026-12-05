@@ -90,32 +90,7 @@
     /* the left menu, in groups; a section's status lists are its sub menu */
     const MENU = [[null, ["ringkasan"]], ["Komunitas", ["anggota", "relawan", "tautan"]], ["Cerita & buku", ["cerita", "buku"]], ["Acara", ["acara"]], ["Pengaturan", ["peran"]]];
     const LABEL = Object.fromEntries(sections.map(s => [s[0], s[1]]));
-    const dark = () => document.documentElement.dataset.mode === "dark";
-    app.innerHTML = `<div class="bo-app">
-      <header class="bo-bar"><button type="button" class="bo-burger" aria-label="Buka menu" aria-expanded="false" aria-controls="bo-side"><span></span><span></span><span></span></button><b id="bo-here">Ruang kerja</b><span class="brand-mark"><img src="${ROOT}assets/mark.png" alt=""></span></header>
-      <div class="bo-scrim"></div>
-      <aside class="bo-side" id="bo-side">
-        <a class="bo-brand" href="#ringkasan"><span class="brand-mark"><img src="${ROOT}assets/mark.png" alt=""></span><span><b>IBUK</b><small>Ruang kerja relawan</small></span></a>
-        <nav class="bo-nav" aria-label="Menu ruang kerja"></nav>
-        <div class="bo-foot">
-          <div class="bo-me"><span class="av">${esc(initials(user.name || user.email))}</span><div><b>${esc(user.name || "Relawan IBUK")}</b><small>${rl.map(r => esc(ROLE[r] ? ROLE[r][0] : r)).join(" · ")}</small></div></div>
-          <div class="bo-links"><a href="${ROOT}">Lihat situs ↗</a><a href="${ROOT}anggota/">Halaman anggota</a><button type="button" id="bo-mode">${dark() ? "Mode terang" : "Mode gelap"}</button><button type="button" id="bo-out">Keluar</button></div>
-        </div>
-      </aside>
-      <section class="bo-main bo" id="pane"></section></div>`;
-    const shellEl = app.querySelector(".bo-app"), nav = app.querySelector(".bo-nav"), burger = app.querySelector(".bo-burger");
-    const drawer = on => { shellEl.classList.toggle("open", on); burger.setAttribute("aria-expanded", String(on)); burger.setAttribute("aria-label", on ? "Tutup menu" : "Buka menu"); };
-    burger.addEventListener("click", () => drawer(!shellEl.classList.contains("open")));
-    app.querySelector(".bo-scrim").addEventListener("click", () => drawer(false));
-    addEventListener("keydown", e => { if (e.key === "Escape") drawer(false); });
-    nav.addEventListener("click", e => { if (e.target.closest("a")) drawer(false); });
-    app.querySelector("#bo-mode").addEventListener("click", e => {
-      const r = document.documentElement; r.dataset.mode = dark() ? "light" : "dark";
-      try { localStorage.setItem("ibuk-mode", r.dataset.mode); } catch (err) {}
-      e.currentTarget.textContent = dark() ? "Mode terang" : "Mode gelap";
-    });
-    app.querySelector("#bo-out").addEventListener("click", async () => { await IBUK.signOut(); location.href = ROOT; });
-    const pane = app.querySelector("#pane");
+    const { nav, pane, here } = IBUK.side(app, { sub: "Ruang kerja relawan", home: "ringkasan", user, who: rl.map(r => ROLE[r] ? ROLE[r][0] : r).join(" · "), links: `<a href="${ROOT}anggota/">Ruang anggota</a>` });
 
     /* ---------- building blocks ---------- */
     const hit = (...v) => !S.q || v.some(x => String(x ?? "").toLowerCase().includes(S.q.toLowerCase()));
@@ -316,10 +291,10 @@
       S.sec = k;
       if (!S.filter[k]) S.filter[k] = QUEUE[k] && QUEUE[k][1]() ? QUEUE[k][0] : "all";
       const v = V[k](), errs = (NEEDS[k] || []).map(x => ERR[x]).filter(Boolean);
-      const here = F[k] && (F[k]().find(o => o[0] === S.filter[k]) || [])[1];
+      const crumb = F[k] && (F[k]().find(o => o[0] === S.filter[k]) || [])[1];
       renderNav();
-      app.querySelector("#bo-here").textContent = LABEL[k];
-      pane.innerHTML = `<header class="bo-top"><div><h1>${v.title}${here ? ` <span class="bo-crumb">${here}</span>` : ""}</h1><p>${v.sub}</p></div>${v.tools ? `<div class="bo-tools">${v.tools}</div>` : ""}</header>${errs.length ? `<p class="note bad">Sebagian data gagal dimuat: ${esc(errs[0])}</p>` : ""}${v.body}`;
+      here(LABEL[k]);
+      pane.innerHTML = `<header class="bo-top"><div><h1>${v.title}${crumb ? ` <span class="bo-crumb">${crumb}</span>` : ""}</h1><p>${v.sub}</p></div>${v.tools ? `<div class="bo-tools">${v.tools}</div>` : ""}</header>${errs.length ? `<p class="note bad">Sebagian data gagal dimuat: ${esc(errs[0])}</p>` : ""}${v.body}`;
       renderList();
     }
     /* #section or #section/status */
