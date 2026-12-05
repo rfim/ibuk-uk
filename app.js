@@ -59,7 +59,7 @@ const EN = {
   "on.visi": "Vision &amp; mission", "on.prog": "See the programmes", "on.team": "Meet the team", "on.events": "See events", "on.services": "All services", "on.cast": "Meet the Mom Cast team",
   "vmp.h": "IBUK's vision and mission",
   "pod.lead": "The IBUK podcast, by mothers for mothers: conversations about living, studying and raising children in the UK. Episodes are in Indonesian.",
-  "pod.b": "Play Mom Cast here", "pod.s": "The Spotify player only loads once you press this button.",
+  "pod.card": "Mom Cast on Spotify", "pod.open": "Open in Spotify ↗",
   "lk.ev": "IBUK events", "lk.ev.s": "Dates &amp; photos",
   "about.eyebrow": "About us", "about.h": "What is IBUK?",
   "st.eyebrow": "IBUK Stories", "st.h": "Every mum has a", "st.h2": "story.",
@@ -154,7 +154,6 @@ function setLang(l) {
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
   renderTeam();
   syncAcct();
-  renderCast();
   try { localStorage.setItem("ibuk-lang", l); } catch (e) {}
 }
 
@@ -230,37 +229,23 @@ document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classLis
 /* ---- signed-in members: "Masuk" links become a link to the member page ---- */
 let acctName = null;
 function syncAcct() {
-  if (!acctName) return;
+  const login = document.querySelector(".nav-login");   /* the profile button in the header */
+  if (!acctName) {
+    if (login) { const t = lang === "en" ? "Sign in" : "Masuk"; login.setAttribute("aria-label", t); login.title = t; }
+    return;
+  }
   document.querySelectorAll(".acct-link").forEach(a => {
     a.href = R + "anggota/";
-    a.textContent = a.classList.contains("nav-login") ? acctName : (lang === "en" ? "Member page" : "Halaman anggota");
+    const t = lang === "en" ? "Member page" : "Halaman anggota";
+    if (a.classList.contains("nav-login")) { a.setAttribute("aria-label", t + ": " + acctName); a.title = acctName; }
+    else a.textContent = t;
   });
 }
-IBUK.session().then(u => { if (u) { acctName = (u.name || (lang === "en" ? "My page" : "Akun saya")).split(" ")[0]; syncAcct(); } });
+IBUK.session().then(u => { if (u) { acctName = u.name || (lang === "en" ? "My account" : "Akun saya"); syncAcct(); } });
 
-/* ---- Mom Cast: the Spotify player loads only when asked for ---- */
-const castBtn = document.querySelector(".cast-btn");
+/* ---- Mom Cast: the Spotify player card on the podcast page ---- */
 const castBox = document.getElementById("cast-player");
-const SHOW = "3X0q2swq9qjsobljjqjM91";
-function renderCast() {
-  if (!castBox || castBox.hidden) return;
-  const link = castBox.querySelector("p a");
-  if (link) link.textContent = lang === "en" ? "Open in Spotify ↗" : "Buka di Spotify ↗";
-}
-function openCast() {
-  if (castBox.hidden) {
-    castBox.hidden = false;
-    castBtn.setAttribute("aria-expanded", "true");
-    if (!castBox.firstChild) castBox.innerHTML = `<iframe src="https://open.spotify.com/embed/show/${SHOW}" title="Mom Cast IBUK" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><p><a href="https://open.spotify.com/show/${SHOW}" target="_blank" rel="noopener"></a></p>`;
-    renderCast();
-  }
-}
-if (castBtn) {
-  castBtn.addEventListener("click", () => {
-    if (castBox.hidden) openCast();
-    else { castBox.hidden = true; castBtn.setAttribute("aria-expanded", "false"); }
-  });
-}
+if (castBox) castBox.innerHTML = '<iframe src="https://open.spotify.com/embed/show/3X0q2swq9qjsobljjqjM91" title="Mom Cast IBUK" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
 
 let saved = "id";
 try { saved = localStorage.getItem("ibuk-lang") || "id"; } catch (e) {}
