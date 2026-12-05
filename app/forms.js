@@ -276,7 +276,7 @@
   }
 
   /* ============================ MASUK ============================ */
-  const NEXT = { cerita: 1, anggota: 1, gabung: 1, admin: 1, rsvp: 1, buku: 1, relawan: 1 };
+  const NEXT = { cerita: 1, anggota: 1, gabung: 1, admin: 1, rsvp: 1, buku: 1, relawan: 1, aplikasi: 1 };
   async function masuk() {
     const q = new URLSearchParams(location.search);
     const next = NEXT[q.get("next")] ? q.get("next") : "anggota";

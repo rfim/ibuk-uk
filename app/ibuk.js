@@ -160,7 +160,7 @@ const IBUK = (() => {
     spark: '<svg class="mm-o o-spark" viewBox="0 0 64 64"><path d="M30 4c2 14 6 18 20 20-14 2-18 6-20 20-2-14-6-18-20-20 14-2 18-6 20-20z" fill="#ecb53c"/><path d="M52 38c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" fill="#f3f0e6"/><circle cx="12" cy="50" r="3.5" fill="#d8336e"/></svg>',
   };
   /* English for everything the shell draws; app.js adds these to its dictionary on pages with the ID/EN switch */
-  const navEN = { "nav.tentang": "About", "nav.tim": "Team", "nav.acara": "Events", "ft.home": "Home", "ft.services": "Services", "ft.faq": "FAQ", "ft.sij": "Stirring Up Joy · order food" };
+  const navEN = { "nav.tentang": "About", "nav.tim": "Team", "nav.acara": "Events", "nav.app": "App mode", "ft.app": "App mode", "ft.home": "Home", "ft.services": "Services", "ft.faq": "FAQ", "ft.sij": "Stirring Up Joy · order food" };
   Object.entries(MENU).forEach(([k, m]) => {
     navEN[`mm.${k}.h`] = m.head[1];
     m.cards.forEach((c, i) => { navEN[`mm.${k}.c${i}.e`] = c.e[1]; navEN[`mm.${k}.c${i}.t`] = c.t[1]; navEN[`mm.${k}.c${i}.a`] = c.w[1][0]; navEN[`mm.${k}.c${i}.b`] = c.w[1][1]; });
@@ -231,10 +231,11 @@ const IBUK = (() => {
         <svg class="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
       </button>${opt.lang ? '<div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>' : ""}</div>
       ${brand(" brand-m")}
-      <nav class="nav-pill" aria-label="Utama"><span class="np-l">${nd("cerita")}${nd("tentang")}</span>${brand("")}<span class="np-r"><a class="nl${acara ? " on" : ""}" href="${ROOT}acara/"${page === "acara" ? ' aria-current="page"' : ""} data-i18n="nav.acara">Acara</a>${nd("tim")}</span><a class="nl nl-m" href="${ROOT}gabung/"${page === "gabung" ? ' aria-current="page"' : ""} data-i18n="nav.join">Gabung</a><a class="nl nl-m acct-link" href="${ROOT}masuk/"${page === "masuk" ? ' aria-current="page"' : ""} data-i18n="nav.login">Masuk</a></nav>
+      <nav class="nav-pill" aria-label="Utama"><span class="np-l">${nd("cerita")}${nd("tentang")}</span>${brand("")}<span class="np-r"><a class="nl${acara ? " on" : ""}" href="${ROOT}acara/"${page === "acara" ? ' aria-current="page"' : ""} data-i18n="nav.acara">Acara</a>${nd("tim")}</span><a class="nl nl-m" href="${ROOT}gabung/"${page === "gabung" ? ' aria-current="page"' : ""} data-i18n="nav.join">Gabung</a><a class="nl nl-m acct-link" href="${ROOT}masuk/"${page === "masuk" ? ' aria-current="page"' : ""} data-i18n="nav.login">Masuk</a><a class="nl nl-m nl-app" href="${ROOT}aplikasi/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.app">Mode aplikasi</span></a></nav>
       <div class="nav-r">
         <a href="${ROOT}masuk/" class="nav-login acct-link" aria-label="Masuk" title="Masuk"${page === "masuk" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c.9-3.4 3.6-5.2 7-5.2s6.1 1.8 7 5.2"/></g></svg></a>
         <a href="${ROOT}gabung/" class="pbtn pbtn-sm pbtn-gold join-btn"><span class="pbtn-t" data-i18n="nav.join">Gabung</span><span class="pbtn-i"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a href="${ROOT}aplikasi/" class="app-btn" aria-label="Buka mode aplikasi" title="Mode aplikasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       </div></div>`;
     const skip = document.querySelector("a.skip");   /* the skip link stays the first thing in the page */
@@ -250,7 +251,7 @@ const IBUK = (() => {
     }
     const foot = document.createElement("footer");
     foot.className = "app-foot";
-    foot.innerHTML = `<div class="wrap"><span>© ${new Date().getFullYear()} IBUK · Ibu Berdaya di UK</span><span class="af-links"><a href="${ROOT}" data-i18n="ft.home">Beranda</a><a href="${ROOT}layanan/" data-i18n="ft.services">Layanan</a><a href="${ROOT}tanya-jawab/" data-i18n="ft.faq">Tanya jawab</a><a href="${ROOT}privasi/" data-i18n="foot.privacy">Privasi</a><a href="https://www.instagram.com/ibuberdaya.uk/" target="_blank" rel="noopener">Instagram</a><a class="af-sij" href="${SIJ}" target="_blank" rel="noopener"><span data-i18n="ft.sij">Stirring Up Joy · pesan makanan</span> ↗</a></span></div>`;
+    foot.innerHTML = `<div class="wrap"><span>© ${new Date().getFullYear()} IBUK · Ibu Berdaya di UK</span><span class="af-links"><a href="${ROOT}" data-i18n="ft.home">Beranda</a><a href="${ROOT}layanan/" data-i18n="ft.services">Layanan</a><a href="${ROOT}tanya-jawab/" data-i18n="ft.faq">Tanya jawab</a><a href="${ROOT}aplikasi/" data-i18n="ft.app">Mode aplikasi</a><a href="${ROOT}privasi/" data-i18n="foot.privacy">Privasi</a><a href="https://www.instagram.com/ibuberdaya.uk/" target="_blank" rel="noopener">Instagram</a><a class="af-sij" href="${SIJ}" target="_blank" rel="noopener"><span data-i18n="ft.sij">Stirring Up Joy · pesan makanan</span> ↗</a></span></div>`;
     document.body.appendChild(foot);
     const mb = top.querySelector(".mode-btn");
     mb.addEventListener("click", () => {

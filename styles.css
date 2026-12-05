@@ -881,3 +881,16 @@ html[data-mode="dark"] .evx-body .event-meta svg { color: var(--gold-l); }
   .evx-copy .lead { margin-bottom: 18px; } .evx-copy .onward { margin-top: 18px; padding-top: 16px; }
   main.page > section.pod { padding: 24px 0 28px; }
 }
+
+/* ---------- app mode shortcut ----------
+   On phones the header carries a phone icon beside the menu button, and the menu lists "Mode aplikasi" too.
+   Both open aplikasi/, the same content in an app shell. On desktop the link lives in the footer. */
+.app-btn { display: none; width: 44px; height: 44px; flex: none; border-radius: 50%; background: rgba(18,52,31,.85); color: var(--cream); place-items: center; text-decoration: none; }
+.app-btn svg { width: 20px; height: 20px; }
+.app-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.nav-pill a.nl-app { display: none; }
+@media (max-width: 860px) {
+  .app-btn { display: grid; }
+  .nav-pill a.nl-app { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding-top: 16px; border-top: 1px solid rgba(251,243,223,.14); border-radius: 0; color: var(--gold-l); }
+}
+@media (max-width: 360px) { .app-btn { display: none; } }
