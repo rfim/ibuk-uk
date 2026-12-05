@@ -154,6 +154,67 @@ details.priv { border: 1px solid var(--line); border-radius: 14px; padding: 12px
 body.home .app-foot { padding: 14px 0; font-size: 12.5px; }
 @media (max-width: 640px) { body.home .app-foot { padding: 10px 0; } body.home .app-foot .wrap { justify-content: center; text-align: center; gap: 2px; } body.home .app-foot .wrap > span:first-child { display: none; } body.home .app-foot .af-links { justify-content: center; gap: 2px 14px; } }
 
+/* ---------- Cerita as a magazine: a cover story, short cards, and a reader over the page ---------- */
+.mag-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 18px; }
+.mag-head .eyebrow { margin-bottom: 8px; }
+.mag-head h1 { margin: 0 0 8px; font: 400 clamp(2rem, 4.4vw, 3.1rem)/1.08 var(--display); }
+.mag-head h1 .script { font-size: 1.15em; color: var(--green-2); } html[data-mode="dark"] .mag-head h1 .script { color: var(--gold-l); }
+.mag-lead { margin: 0; max-width: 46ch; color: var(--ink-2); }
+.mag-page #composer { max-width: 680px; margin: 0 0 18px; }
+.mag-page .tchips { padding-bottom: 16px; }
+.mag { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.mag-cover, .mag-card { position: relative; display: flex; flex-direction: column; border-radius: 24px; transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s, border-color .25s; }
+.mag-cover:hover, .mag-card:hover { transform: translateY(-3px); box-shadow: 0 26px 40px -30px rgba(22,61,40,.6); }
+.mag-cover { grid-column: span 7; grid-row: span 2; min-height: 430px; justify-content: flex-end; gap: 14px; padding: 34px 36px 30px; overflow: hidden; background: #205035; color: var(--cream); }
+.mag.solo .mag-cover { grid-column: 1 / -1; }
+.mag-cover::before { content: "\201C"; position: absolute; top: -34px; right: 20px; font: 700 15rem/1 var(--script); color: var(--gold); opacity: .22; pointer-events: none; }
+.mag-card { grid-column: span 4; gap: 10px; padding: 20px 22px 18px; background: var(--card); border: 1px solid var(--line); }
+.mag-card:hover { border-color: var(--green-3); }
+.mag-card:nth-child(2), .mag-card:nth-child(3) { grid-column: span 5; }
+.mag-k { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font: 600 11.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.mag-k .chip { letter-spacing: 0; text-transform: none; }
+.mag-cover .mag-k { margin-bottom: auto; color: rgba(251,243,223,.75); }
+.mag-cover h2, .mag-card h3 { margin: 0; }
+.mag-open { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 400 1.28rem/1.25 var(--display); text-wrap: balance; }
+.mag-cover .mag-open { font-size: clamp(1.8rem, 3.1vw, 2.7rem); line-height: 1.1; }
+.mag-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.mag-open:focus-visible { outline: 0; } .mag-open:focus-visible::after { outline: 3px solid var(--gold); outline-offset: 2px; }
+.mag-x { margin: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.mag-cover .mag-x { max-width: 52ch; -webkit-line-clamp: 3; font-size: 15.5px; color: rgba(251,243,223,.86); }
+.mag-by { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px; min-width: 0; }
+.mag-by .av { width: 34px; height: 34px; font-size: 12px; }
+.mag-by > div { min-width: 0; flex: 1; } .mag-by b { display: block; font-size: 13.5px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mag-by small { display: block; font-size: 12px; color: var(--ink-2); }
+.mag-cover .mag-by { margin-top: 6px; } .mag-cover .mag-by .av { width: 46px; height: 46px; font-size: 14px; background: var(--cream); color: var(--green); } .mag-cover .mag-by b { font-size: 15px; } .mag-cover .mag-by small { color: rgba(251,243,223,.72); }
+.mag-n { display: inline-flex; gap: 10px; font: 600 12.5px var(--sans); color: var(--ink-2); } .mag-n span { display: inline-flex; align-items: center; gap: 4px; } .mag-n svg { width: 15px; height: 15px; }
+.mag-cover .mag-n { color: rgba(251,243,223,.8); }
+.mag-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: #1d2a21; font: 600 13.5px var(--sans); }
+.mag-go svg { transition: transform .2s; } .mag-cover:hover .mag-go svg { transform: translateX(3px); }
+.mag-more { margin: 22px 0 0; text-align: center; }
+dialog.reader { width: min(720px, calc(100vw - 24px)); max-height: min(88vh, 860px); padding: 0; border: 0; border-radius: 26px; overflow: auto; background: var(--card); color: var(--ink); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+dialog.reader::backdrop { background: rgba(12,32,21,.62); backdrop-filter: blur(3px); }
+.reader .story { margin: 0; padding: 30px 34px 26px; border: 0; border-radius: 0; background: none; }
+.reader .story-head { flex-wrap: wrap; row-gap: 8px; padding-right: 48px; } .reader .story-head .who { flex: 1 1 150px; }
+.reader .story h3 { font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.15; margin-bottom: 12px; }
+.reader .story p.body { font-size: 16.5px; line-height: 1.7; }
+.reader-x { position: sticky; top: 14px; float: right; z-index: 1; margin: 14px 14px 0 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.reader-x:hover { background: var(--paper-2); }
+@media (max-width: 900px) {
+  .mag-cover { grid-column: 1 / -1; min-height: 360px; }
+  .mag-card, .mag-card:nth-child(2), .mag-card:nth-child(3) { grid-column: span 6; }
+}
+@media (max-width: 600px) {
+  .mag-head { align-items: flex-start; margin-bottom: 14px; } .mag-head h1 { font-size: 1.9rem; } .mag-lead { font-size: 14px; }
+  .mag-head #write { min-height: 40px; padding: 0 16px; font-size: 13px; }
+  .mag { gap: 12px; }
+  .mag-cover { min-height: 0; padding: 22px 20px 20px; gap: 12px; border-radius: 22px; }
+  .mag-cover .mag-k { margin-bottom: 26px; } .mag-cover::before { font-size: 10rem; top: -22px; right: 10px; }
+  .mag-cover .mag-open { font-size: 1.6rem; } .mag-cover .mag-x { font-size: 14.5px; }
+  .mag-card, .mag-card:nth-child(2), .mag-card:nth-child(3) { grid-column: 1 / -1; padding: 16px 18px 14px; border-radius: 20px; }
+  .mag-card .mag-x { -webkit-line-clamp: 2; } .mag-open { font-size: 1.18rem; }
+  dialog.reader { width: calc(100vw - 16px); max-height: 92vh; max-height: 92svh; border-radius: 22px; }
+  .reader .story { padding: 22px 20px 20px; } .reader .story p.body { font-size: 16px; line-height: 1.65; }
+}
+
 /* ---------- One view (buku, relawan): a green story pane beside a short stepped form. On a laptop the
    page is exactly one screen; a step that is too tall scrolls inside its own pane. ---------- */
 body.ov-on .app-main { padding: 0; display: flex; min-height: 0; }
